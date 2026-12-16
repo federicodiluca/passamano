@@ -24,11 +24,14 @@ type Partita = {
   cacciatore: { chi: number; poi: 'giorno' | 'notte' } | null;
   votato: boolean;
   diario: string[];
+  primaNotteTranquilla?: boolean;
+  rivelaRuolo?: boolean;
+  annuncio?: string;
 };
 
 const SCELTE_VUOTE: Scelte = { guardia: null, lupi: null, veggente: null, salva: false, veleno: null };
 
-function nuovaPartita(giocatori: string[], numLupi: number, attivi: RuoloId[]): Partita {
+function nuovaPartita(giocatori: string[], numLupi: number, attivi: RuoloId[], primaNotteTranquilla = false, rivelaRuolo = false): Partita {
   const n = giocatori.length;
   const mazzo: RuoloId[] = [...Array(numLupi).fill('lupo'), ...attivi];
   while (mazzo.length < n) mazzo.push('popolano');
@@ -47,6 +50,8 @@ function nuovaPartita(giocatori: string[], numLupi: number, attivi: RuoloId[]): 
     cacciatore: null,
     votato: false,
     diario: [],
+    primaNotteTranquilla,
+    rivelaRuolo,
   };
 }
 
@@ -63,11 +68,12 @@ function vincitore(p: Partita): 'lupi' | 'villaggio' | null {
 
 type Passo = 'inizio' | 'guardia' | 'lupi' | 'veggente' | 'strega' | 'medium' | 'fine';
 function passiNotte(p: Partita): Passo[] {
+  const tranquilla = p.notte === 1 && p.primaNotteTranquilla;
   const passi: Passo[] = ['inizio'];
-  if (vivoConRuolo(p, 'guardia')) passi.push('guardia');
+  if (vivoConRuolo(p, 'guardia') && !tranquilla) passi.push('guardia');
   passi.push('lupi');
   if (vivoConRuolo(p, 'veggente')) passi.push('veggente');
-  if (vivoConRuolo(p, 'strega') && (p.pozioni.cura || p.pozioni.veleno)) passi.push('strega');
+  if (vivoConRuolo(p, 'strega') && (p.pozioni.cura || p.pozioni.veleno) && !tranquilla) passi.push('strega');
   if (vivoConRuolo(p, 'medium') && p.ultimoVotato !== null) passi.push('medium');
   passi.push('fine');
   return passi;
@@ -128,6 +134,16 @@ function Tabella({ p, onToggle }: { p: Partita; onToggle: (i: number) => void })
         })}
       </ul>
       <p class="muted small">Usa il teschio solo per correggere un errore: le eliminazioni normali le gestisce la partita.</p>
+      {p.diario.length > 0 && (
+        <>
+          <p class="sezione-titolo">Diario della partita</p>
+          <ol class="small" style="margin:0 0 12px;padding-left:1.3em;color:var(--muted)">
+            {p.diario.map((d) => (
+              <li>{d}</li>
+            ))}
+          </ol>
+        </>
+      )}
     </details>
   );
 }
@@ -137,6 +153,8 @@ export default function Lupi() {
   const [numLupi, setNumLupi] = usePersistito<number | null>('lupi:numero', null);
   const [attivi, setAttivi] = usePersistito<RuoloId[]>('lupi:speciali', ['veggente', 'guardia']);
   const [partita, setPartita] = usePersistito<Partita | null>('lupi:partita', null);
+  const [primaNotte, setPrimaNotte] = usePersistito('lupi:primanotte', false);
+  const [rivela, setRivela] = usePersistito('lupi:rivela', false);
   const [schermo, setSchermo] = useState<'setup' | 'carte' | 'narratore'>('setup');
   useSchermoAcceso(schermo !== 'setup');
 
@@ -190,7 +208,9 @@ export default function Lupi() {
 
     const elimina = (q: Partita, i: number, motivo: string) => {
       q.vivi[i] = false;
-      q.diario.push(`${q.giocatori[i]} (${ruoli[q.ruoli[i]].nome}): ${motivo}`);
+      q.diario.push(`${q.fase === 'giorno' ? 'Giorno' : 'Notte'} ${q.notte}: ${q.giocatori[i]} (${ruoli[q.ruoli[i]].nome}), ${motivo}`);
+      if (q.rivelaRuolo && motivo !== 'ucciso dai lupi' && motivo !== 'avvelenato dalla strega')
+        q.annuncio = `${q.giocatori[i]} era: ${ruoli[q.ruoli[i]].nome}.`;
     };
 
     /** Dopo un'eliminazione: cacciatore? vittoria? altrimenti fase successiva. */
@@ -268,7 +288,7 @@ export default function Lupi() {
             <button
               class="btn primary block"
               onClick={() => {
-                setPartita(nuovaPartita(p.giocatori, lupi, attivi));
+                setPartita(nuovaPartita(p.giocatori, lupi, attivi, primaNotte, rivela));
                 setSchermo('carte');
               }}
             >
@@ -336,9 +356,12 @@ export default function Lupi() {
               <Leggi>
                 Questa notte {p.mortiAlba.length === 1 ? 'è stato eliminato' : 'sono stati eliminati'}{' '}
                 <strong>{p.mortiAlba.map((i) => p.giocatori[i]).join(' e ')}</strong>.
+                {p.rivelaRuolo && ' ' + p.mortiAlba.map((i) => `${p.giocatori[i]} era: ${ruoli[p.ruoli[i]].nome}.`).join(' ')}
               </Leggi>
             )}
-            <p class="muted small">Decidete prima di iniziare se il ruolo di chi muore si rivela o resta segreto.</p>
+            <p class="muted small">
+              {p.rivelaRuolo ? 'In questa partita il ruolo di chi muore si rivela.' : 'In questa partita il ruolo di chi muore resta segreto.'}
+            </p>
           </div>
           <button class="btn primary block" onClick={() => aggiorna((q) => dopoMorti(q, q.mortiAlba, 'giorno'))}>
             Avanti
@@ -392,10 +415,10 @@ export default function Lupi() {
     const setS = (k: keyof Scelte, v: any) => aggiorna((q) => (((q.scelte as any)[k] = v), q));
     const iVeggente = indiceRuolo('veggente');
     const pronto =
-      (passo !== 'guardia' || s.guardia !== null) && (passo !== 'lupi' || s.lupi !== null) && (passo !== 'veggente' || s.veggente !== null);
+      (passo !== 'guardia' || s.guardia !== null) && (passo !== 'lupi' || s.lupi !== null || (p.notte === 1 && !!p.primaNotteTranquilla)) && (passo !== 'veggente' || s.veggente !== null);
 
     const avanti = () => {
-      if (passo !== 'fine') return aggiorna((q) => ((q.passo += 1), q));
+      if (passo !== 'fine') return aggiorna((q) => ((q.passo += 1), (q.annuncio = undefined), q));
       aggiorna((q) => {
         const morti: number[] = [];
         const vittima = q.scelte.lupi;
@@ -420,6 +443,7 @@ export default function Lupi() {
         corpo = (
           <>
             <h2>Cala la notte</h2>
+            {p.annuncio && <Leggi>Prima di dormire: {p.annuncio}</Leggi>}
             <Leggi>Tutti chiudono gli occhi.</Leggi>
             <p class="muted small">Aspetta che tutti abbiano gli occhi chiusi. Parla con calma e sempre con lo stesso tono.</p>
           </>
@@ -443,10 +467,16 @@ export default function Lupi() {
             <h2>
               <Icon nome="zampa" /> Lupi
             </h2>
-            <Leggi>
-              Lupi, aprite gli occhi.{p.notte === 1 && ' Guardatevi: siete voi il branco.'} Chi volete eliminare?
-            </Leggi>
-            <Scelta p={p} valore={s.lupi} onScegli={(i) => setS('lupi', i)} escludi={(i) => p.ruoli[i] === 'lupo'} />
+            {p.notte === 1 && p.primaNotteTranquilla ? (
+              <Leggi>Lupi, aprite gli occhi e guardatevi: siete voi il branco. Stanotte non attaccate.</Leggi>
+            ) : (
+              <>
+                <Leggi>
+                  Lupi, aprite gli occhi.{p.notte === 1 && ' Guardatevi: siete voi il branco.'} Chi volete eliminare?
+                </Leggi>
+                <Scelta p={p} valore={s.lupi} onScegli={(i) => setS('lupi', i)} escludi={(i) => p.ruoli[i] === 'lupo'} />
+              </>
+            )}
             <Leggi>Lupi, chiudete gli occhi.</Leggi>
           </>
         );
@@ -634,11 +664,22 @@ export default function Lupi() {
         </p>
       </div>
 
+      <div class="card stack">
+        <label class="row" style="cursor:pointer">
+          <input type="checkbox" checked={primaNotte} onChange={() => setPrimaNotte(!primaNotte)} style="width:22px;height:22px" />
+          <span class="grow">Prima notte senza vittime: i lupi si riconoscono e basta</span>
+        </label>
+        <label class="row" style="cursor:pointer">
+          <input type="checkbox" checked={rivela} onChange={() => setRivela(!rivela)} style="width:22px;height:22px" />
+          <span class="grow">Quando qualcuno muore, il narratore rivela il suo ruolo</span>
+        </label>
+      </div>
+
       <button
         class="btn primary block"
         disabled={!valido}
         onClick={() => {
-          setPartita(nuovaPartita(giocatori, lupi, attivi));
+          setPartita(nuovaPartita(giocatori, lupi, attivi, primaNotte, rivela));
           setSchermo('carte');
         }}
       >

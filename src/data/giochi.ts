@@ -5,7 +5,15 @@ export type Gioco = {
   icona: string;
   colore: string;
   giocatori: string;
+  gruppo: 'segreti' | 'enigmi' | 'squadre' | 'insieme';
 };
+
+export const GRUPPI = [
+  { id: 'segreti', nome: 'Ruoli e parole segrete', nota: 'il telefono passa di mano' },
+  { id: 'enigmi', nome: 'Enigmi', nota: 'uno legge, gli altri indagano' },
+  { id: 'squadre', nome: 'A squadre', nota: 'a tempo, uno contro l\'altro' },
+  { id: 'insieme', nome: 'Tutti insieme', nota: 'si gioca in gruppo' },
+] as const;
 
 export const giochi: Gioco[] = [
   {
@@ -15,6 +23,7 @@ export const giochi: Gioco[] = [
     icona: 'maschera',
     colore: '#ff7a6b',
     giocatori: '3-12 giocatori',
+    gruppo: 'segreti',
   },
   {
     slug: 'storie-nere',
@@ -23,6 +32,7 @@ export const giochi: Gioco[] = [
     icona: 'storie',
     colore: '#b993ff',
     giocatori: '2+ giocatori',
+    gruppo: 'enigmi',
   },
   {
     slug: 'lupi',
@@ -31,6 +41,7 @@ export const giochi: Gioco[] = [
     icona: 'luna',
     colore: '#7cc6ff',
     giocatori: '5-20 giocatori',
+    gruppo: 'segreti',
   },
   {
     slug: 'chi-sono',
@@ -39,6 +50,7 @@ export const giochi: Gioco[] = [
     icona: 'fronte',
     colore: '#ffd166',
     giocatori: '2+ giocatori',
+    gruppo: 'segreti',
   },
   {
     slug: 'categorie',
@@ -47,6 +59,7 @@ export const giochi: Gioco[] = [
     icona: 'lettera',
     colore: '#6fd6a2',
     giocatori: '2+ giocatori, un telefono a testa o carta',
+    gruppo: 'insieme',
   },
   {
     slug: 'onda',
@@ -55,6 +68,7 @@ export const giochi: Gioco[] = [
     icona: 'onda',
     colore: '#ff9f6b',
     giocatori: '2+ giocatori, tutti insieme',
+    gruppo: 'insieme',
   },
   {
     slug: 'parole-vietate',
@@ -63,6 +77,7 @@ export const giochi: Gioco[] = [
     icona: 'vietato',
     colore: '#ff6b8a',
     giocatori: '4+ giocatori, a squadre',
+    gruppo: 'squadre',
   },
   {
     slug: 'tre-round',
@@ -71,6 +86,7 @@ export const giochi: Gioco[] = [
     icona: 'carte',
     colore: '#c9a7ff',
     giocatori: '4+ giocatori, a squadre',
+    gruppo: 'squadre',
   },
 ];
 

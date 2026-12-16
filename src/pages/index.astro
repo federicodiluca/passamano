@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon';
-import { giochi, inArrivo } from '../data/giochi';
+import { giochi, inArrivo, GRUPPI } from '../data/giochi';
 import Installa from '../components/Installa';
 ---
 <Base title="Passamano">
@@ -17,20 +17,25 @@ import Installa from '../components/Installa';
 
   <Installa client:idle />
 
-  <ul class="giochi">
-    {giochi.map((g) => (
-      <li>
-        <a class="gioco" href={`/${g.slug}`} style={`--c:${g.colore}`}>
-          <span class="ico"><Icon nome={g.icona} size={30} /></span>
-          <span class="testo">
-            <span class="nome">{g.nome}</span>
-            <span class="desc">{g.descrizione}</span>
-            <span class="meta"><Icon nome="persone" size={16} /> {g.giocatori}</span>
-          </span>
-        </a>
-      </li>
-    ))}
-  </ul>
+  {GRUPPI.map((gr) => (
+    <section>
+      <p class="sezione-titolo">{gr.nome} <span class="nota-gruppo">· {gr.nota}</span></p>
+      <ul class="giochi">
+        {giochi.filter((g) => g.gruppo === gr.id).map((g) => (
+          <li>
+            <a class="gioco" href={`/${g.slug}`} style={`--c:${g.colore}`}>
+              <span class="ico"><Icon nome={g.icona} size={30} /></span>
+              <span class="testo">
+                <span class="nome">{g.nome}</span>
+                <span class="desc">{g.descrizione}</span>
+                <span class="meta"><Icon nome="persone" size={16} /> {g.giocatori}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
 
   {inArrivo.length > 0 && (
     <>
@@ -55,7 +60,8 @@ import Installa from '../components/Installa';
     background: var(--accent); color: var(--accent-ink); transform: rotate(-6deg);
   }
   .hero h1 { font-size: 2.6rem; }
-  .giochi { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 12px; }
+  .giochi { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 12px; }
+  .nota-gruppo { text-transform: none; letter-spacing: 0; font-weight: 400; }
   .gioco {
     display: flex; gap: 16px; align-items: flex-start; text-decoration: none; padding: 18px;
     border-radius: 22px; background: var(--card); border: 1px solid var(--line);
