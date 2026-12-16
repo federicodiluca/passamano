@@ -32,12 +32,26 @@ export const giochi: Gioco[] = [
     colore: '#7cc6ff',
     giocatori: '5-20 giocatori',
   },
+  {
+    slug: 'chi-sono',
+    nome: 'Chi sono?',
+    descrizione: 'Telefono sulla fronte: gli altri ti danno indizi e tu indovini più parole che puoi prima dello stop.',
+    icona: 'fronte',
+    colore: '#ffd166',
+    giocatori: '2+ giocatori',
+  },
+  {
+    slug: 'categorie',
+    nome: 'Categorie',
+    descrizione: 'Nomi, cose, città: il telefono estrae la lettera e tiene il tempo, voi scrivete più veloci che potete.',
+    icona: 'lettera',
+    colore: '#6fd6a2',
+    giocatori: '2+ giocatori, carta e penna',
+  },
 ];
 
 export const inArrivo = [
-  { nome: 'Chi sono?', descrizione: 'telefono sulla fronte, gli altri ti aiutano a indovinare' },
   { nome: 'Parole vietate', descrizione: 'fai indovinare una parola senza dire quelle proibite' },
   { nome: 'Tre round', descrizione: 'descrivi, poi una parola sola, poi mimo' },
   { nome: 'Lunghezza d\'onda', descrizione: 'indovinate dove sta un indizio su una scala' },
-  { nome: 'Categorie', descrizione: 'lettera a caso e timer: nomi, cose, città' },
 ];
