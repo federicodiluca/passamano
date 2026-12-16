@@ -85,3 +85,37 @@ export function formattaTempo(secondi: number) {
   const s = secondi % 60;
   return `${m}:${String(s).padStart(2, '0')}`;
 }
+
+let audio: AudioContext | null = null;
+/** Breve segnale sonoro (utile dove la vibrazione non c'è, come su iPhone). */
+export function suona(note: number[] = [880, 660, 880], durata = 0.16) {
+  try {
+    audio ??= new (window.AudioContext || (window as any).webkitAudioContext)();
+    const t0 = audio.currentTime;
+    note.forEach((f, i) => {
+      const o = audio!.createOscillator();
+      const g = audio!.createGain();
+      o.type = 'triangle';
+      o.frequency.value = f;
+      const t = t0 + i * durata;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.25, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + durata * 0.95);
+      o.connect(g).connect(audio!.destination);
+      o.start(t);
+      o.stop(t + durata);
+    });
+  } catch {
+    /* audio non disponibile */
+  }
+}
+
+/** Da chiamare dentro un tocco: sblocca l'audio su iPhone, che lo permette solo dopo un gesto. */
+export function sbloccaAudio() {
+  try {
+    audio ??= new (window.AudioContext || (window as any).webkitAudioContext)();
+    if (audio.state === 'suspended') audio.resume();
+  } catch {
+    /* niente */
+  }
+}

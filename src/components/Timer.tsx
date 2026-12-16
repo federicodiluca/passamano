@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import Icon from './Icon';
-import { formattaTempo, vibra } from '../lib/util';
+import { formattaTempo, vibra, suona, sbloccaAudio } from '../lib/util';
 
 /** Timer semplice con durata regolabile a passi di 30 secondi. */
 export default function Timer({ secondiIniziali = 180 }: { secondiIniziali?: number }) {
@@ -15,6 +15,7 @@ export default function Timer({ secondiIniziali = 180 }: { secondiIniziali?: num
         if (r <= 1) {
           setVa(false);
           vibra([200, 100, 200, 100, 400]);
+          suona();
           return 0;
         }
         return r - 1;
@@ -48,7 +49,16 @@ export default function Timer({ secondiIniziali = 180 }: { secondiIniziali?: num
         )}
       </div>
       <div class="row" style="margin-top:12px">
-        <button class="btn primary grow" onClick={() => (resta === 0 ? (setResta(durata), setVa(true)) : setVa(!va))}>
+        <button
+          class="btn primary grow"
+          onClick={() => {
+            sbloccaAudio();
+            if (resta === 0) {
+              setResta(durata);
+              setVa(true);
+            } else setVa(!va);
+          }}
+        >
           {va ? 'Pausa' : resta === durata ? 'Avvia' : resta === 0 ? 'Ricomincia' : 'Riprendi'}
         </button>
         <button class="btn" onClick={() => (setVa(false), setResta(durata))}>

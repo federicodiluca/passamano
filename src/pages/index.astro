@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon';
 import { giochi, inArrivo } from '../data/giochi';
+import Installa from '../components/Installa';
 ---
 <Base title="Passamano">
   <header class="hero">
@@ -9,6 +10,8 @@ import { giochi, inArrivo } from '../data/giochi';
     <h1>Passamano</h1>
     <p class="muted">Giochi di gruppo con un solo telefono. Per le serate, l'autobus e tutte le volte che serve qualcosa da fare insieme. Funziona anche offline.</p>
   </header>
+
+  <Installa client:idle />
 
   <ul class="giochi">
     {giochi.map((g) => (

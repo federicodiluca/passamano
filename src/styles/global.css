@@ -122,3 +122,50 @@ details.regole ul { padding-left: 1.2em; margin: 0 0 12px; }
 .esito { display: grid; gap: 4px; border: 2px solid; border-radius: 14px; padding: 12px 14px; font: 800 1.2rem var(--font-display); margin: 10px 0; }
 .spunta { flex: none; width: 30px; height: 30px; border-radius: 9px; border: 2px solid var(--line); display: grid; place-items: center; }
 .spunta.on { background: var(--accent); border-color: transparent; color: var(--accent-ink); }
+
+/* animazioni: la carta si gira quando viene mostrata */
+@keyframes gira {
+  from { transform: perspective(800px) rotateY(80deg) scale(.96); opacity: 0; }
+  to { transform: perspective(800px) rotateY(0) scale(1); opacity: 1; }
+}
+@keyframes entra {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.reveal-card { animation: gira .38s cubic-bezier(.2,.8,.3,1.1) both; }
+.pass .nome { animation: entra .3s ease-out both; }
+.installa { border-style: dashed; }
+.ico-installa { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--accent); }
+.installa svg { vertical-align: -3px; }
+
+/* Categorie */
+.lettera {
+  width: 160px; height: 160px; margin: 6px auto 16px; border-radius: 36px; display: grid; place-items: center;
+  font: 800 6rem/1 var(--font-display); background: var(--accent); color: var(--accent-ink);
+  box-shadow: 0 10px 40px color-mix(in srgb, var(--accent) 35%, transparent); transform: rotate(-4deg);
+}
+.lettera.gira { opacity: .75; transform: rotate(4deg) scale(.96); }
+.elenco-cat { margin: 0; padding-left: 1.4em; display: grid; gap: 6px; font-size: 1.1rem; }
+
+/* Chi sono?: schermo intero da tenere sulla fronte */
+.fronte {
+  position: fixed; inset: 0; z-index: 50; background: var(--bg); display: grid; place-items: center;
+  transition: background .15s ease; user-select: none; -webkit-user-select: none; touch-action: manipulation;
+}
+.fronte.ok { background: #1f6b47; }
+.fronte.passo { background: #7a4a12; }
+.fronte-centro { text-align: center; padding: 0 6vw; pointer-events: none; }
+.fronte-parola { font: 800 clamp(2.6rem, 11vw, 7rem)/1.05 var(--font-display); letter-spacing: -.02em; }
+.fronte-nota { color: var(--muted); margin: 0 0 8px; }
+.fronte-tempo {
+  position: absolute; top: max(12px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
+  font: 800 1.6rem var(--font-display); color: var(--accent); pointer-events: none;
+}
+.fronte-zona {
+  position: absolute; top: 0; bottom: 0; width: 50%; border: 0; background: transparent; color: var(--muted);
+  display: flex; align-items: flex-end; padding: 0 0 max(14px, env(safe-area-inset-bottom)); cursor: pointer;
+  font: 700 .95rem var(--font-body);
+}
+.fronte-zona.sinistra { left: 0; justify-content: flex-start; padding-left: 18px; }
+.fronte-zona.destra { right: 0; justify-content: flex-end; padding-right: 18px; }
+.fronte-zona:active { background: rgba(255, 255, 255, .06); }
