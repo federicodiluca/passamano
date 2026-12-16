@@ -1,0 +1,170 @@
+import { useEffect, useState } from 'preact/hooks';
+import Icon from './Icon';
+import { leggi } from '../lib/util';
+
+const PREFISSO = 'passamano:';
+
+type Gruppo = {
+  id: string;
+  nome: string;
+  icona: string;
+  colore: string;
+  descrizione: string;
+  chiavi: string[];
+  conta?: () => string;
+};
+
+const lunghezza = (k: string) => leggi<unknown[]>(k, []).length;
+const conteggio = (k: string, uno: string, tanti: string) => {
+  const n = lunghezza(k);
+  return `${n} ${n === 1 ? uno : tanti}`;
+};
+
+const GRUPPI: Gruppo[] = [
+  {
+    id: 'giocatori',
+    nome: 'Giocatori',
+    icona: 'persone',
+    colore: 'var(--accent)',
+    descrizione: 'I nomi inseriti, condivisi da tutti i giochi.',
+    chiavi: ['giocatori'],
+    conta: () => conteggio('giocatori', 'nome', 'nomi'),
+  },
+  {
+    id: 'storie',
+    nome: 'Storie Nere',
+    icona: 'storie',
+    colore: '#b993ff',
+    descrizione: 'Le spunte delle storie giocate e i filtri.',
+    chiavi: ['storie:giocate', 'storie:livelli', 'storie:temi', 'storie:tema', 'storie:nascondi'],
+    conta: () => conteggio('storie:giocate', 'storia spuntata', 'storie spuntate'),
+  },
+  {
+    id: 'impostore',
+    nome: 'Impostore',
+    icona: 'maschera',
+    colore: '#ff7a6b',
+    descrizione: 'Le parole già uscite (per non ripeterle) e le impostazioni.',
+    chiavi: ['impostore:usate', 'impostore:categorie', 'impostore:numero', 'impostore:modalita', 'impostore:indizio'],
+    conta: () => conteggio('impostore:usate', 'parola già uscita', 'parole già uscite'),
+  },
+  {
+    id: 'lupi',
+    nome: 'Lupi',
+    icona: 'luna',
+    colore: '#7cc6ff',
+    descrizione: 'La partita in corso e i ruoli scelti.',
+    chiavi: ['lupi:partita', 'lupi:numero', 'lupi:speciali'],
+    conta: () => (leggi('lupi:partita', null) ? 'una partita salvata' : 'nessuna partita salvata'),
+  },
+  {
+    id: 'chisono',
+    nome: 'Chi sono?',
+    icona: 'fronte',
+    colore: '#ffd166',
+    descrizione: 'Le parole già uscite, i mazzi scelti e le impostazioni.',
+    chiavi: ['chisono:usate', 'chisono:mazzi', 'chisono:durata', 'chisono:modalita', 'chisono:limite'],
+    conta: () => conteggio('chisono:usate', 'parola già uscita', 'parole già uscite'),
+  },
+  {
+    id: 'categorie',
+    nome: 'Categorie',
+    icona: 'lettera',
+    colore: '#6fd6a2',
+    descrizione: 'Lettere uscite, punteggi, partite e fogli risposte.',
+    chiavi: [], // tutte le chiavi che iniziano con "categorie:"
+    conta: () => {
+      const n = Object.keys(leggi<Record<string, number>>('categorie:punti', {})).length;
+      return n ? `punteggi di ${n} giocatori` : 'nessun punteggio';
+    },
+  },
+];
+
+function chiaviDi(g: Gruppo): string[] {
+  const tutte: string[] = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k?.startsWith(PREFISSO)) tutte.push(k.slice(PREFISSO.length));
+    }
+  } catch {}
+  return tutte.filter((k) => g.chiavi.includes(k) || k.startsWith(g.id + ':'));
+}
+
+export default function Dati() {
+  const [versione, setVersione] = useState(0);
+  const [pronto, setPronto] = useState(false);
+  const [msg, setMsg] = useState('');
+  useEffect(() => setPronto(true), []);
+
+  const cancella = (chiavi: string[], cosa: string) => {
+    if (!confirm(`Cancellare ${cosa}? Non si può annullare.`)) return;
+    try {
+      chiavi.forEach((k) => localStorage.removeItem(PREFISSO + k));
+    } catch {}
+    setMsg(`Fatto, cancellati ${cosa}.`);
+    setVersione(versione + 1);
+  };
+
+  const tutto = () => {
+    if (!confirm('Cancellare tutti i dati di Passamano su questo telefono? Non si può annullare.')) return;
+    try {
+      Object.keys(localStorage)
+        .filter((k) => k.startsWith(PREFISSO))
+        .forEach((k) => localStorage.removeItem(k));
+    } catch {}
+    setMsg('Fatto: tutto cancellato, come appena installato.');
+    setVersione(versione + 1);
+  };
+
+  return (
+    <div key={versione}>
+      <p class="muted">
+        Passamano salva tutto solo su questo telefono, nel browser: niente account e niente server. Qui puoi cancellare
+        quello che vuoi.
+      </p>
+      {msg && (
+        <div class="card soft" role="status" style="border-color:var(--ok)">
+          <Icon nome="ok" size={18} /> {msg}
+        </div>
+      )}
+      <ul class="list" style="margin-bottom:16px">
+        {GRUPPI.map((g) => {
+          const chiavi = pronto ? chiaviDi(g) : [];
+          return (
+            <li key={g.id} style="align-items:flex-start;padding:12px">
+              <span class="tema-ico" style={`background:color-mix(in srgb, ${g.colore} 18%, transparent);color:${g.colore}`}>
+                <Icon nome={g.icona} size={20} />
+              </span>
+              <span class="grow">
+                <strong>{g.nome}</strong>
+                <br />
+                <span class="muted small">{g.descrizione}</span>
+                {pronto && (
+                  <>
+                    <br />
+                    <span class="small" style={`color:${g.colore}`}>
+                      {chiavi.length ? g.conta?.() : 'nessun dato'}
+                    </span>
+                  </>
+                )}
+              </span>
+              <button
+                class="icon-btn"
+                aria-label={`Cancella i dati di ${g.nome}`}
+                disabled={!chiavi.length}
+                style={chiavi.length ? '' : 'opacity:.35'}
+                onClick={() => cancella(chiavi, `i dati di ${g.nome}`)}
+              >
+                <Icon nome="cestino" size={18} />
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      <button class="btn danger block" onClick={tutto}>
+        <Icon nome="cestino" /> Cancella tutto
+      </button>
+    </div>
+  );
+}

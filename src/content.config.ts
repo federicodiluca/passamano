@@ -7,7 +7,7 @@ const storie = defineCollection({
   schema: z.object({
     titolo: z.string(),
     difficolta: z.number().int().min(1).max(3),
-    tema: z.enum(['classiche', 'medievale', 'nere']),
+    tema: z.enum(['classiche', 'gialli', 'nere', 'medievale', 'storia', 'scienza', 'assurde']),
     enigma: z.string(),
     soluzione: z.string(),
     indizi: z.array(z.string()).default([]),
