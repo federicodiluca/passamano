@@ -11,8 +11,12 @@ Sito: https://passamano.federicodiluca.com
 | **Impostore** | Tutti vedono la parola segreta tranne l'impostore. Variante *Undercover*: l'impostore riceve una parola simile e non sa di esserlo. |
 | **Storie Nere** | Il narratore legge un enigma e tiene per sé la soluzione; gli altri fanno domande a cui si risponde sì o no. Difficoltà, temi e indizi. |
 | **Lupi** | Il telefono distribuisce i ruoli a passaggio di mano e poi guida il narratore notte dopo notte: cosa leggere, chi è morto, chi ha vinto. |
+| **Chi sono?** | Telefono sulla fronte, gli altri danno indizi: tocco a destra per indovinato, a sinistra per passo. Mazzi di personaggi, azioni da mimare e altro. |
+| **Categorie** | Nomi, cose, città: lettera a caso, categorie a scelta, timer e segnapunti. |
 
-In arrivo: Chi sono?, Parole vietate, Tre round, Lunghezza d'onda, Categorie (vedi le issue).
+In arrivo: Parole vietate, Tre round, Lunghezza d'onda (vedi le issue).
+
+L'anteprima per i link condivisi (`public/og.png`) si rigenera con `python3 scripts/og.py`.
 
 ## Aggiungere contenuti
 
