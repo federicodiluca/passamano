@@ -35,7 +35,7 @@ export const giochi: Gioco[] = [
   {
     slug: 'chi-sono',
     nome: 'Chi sono?',
-    descrizione: 'Telefono sulla fronte: gli altri ti danno indizi e tu indovini più parole che puoi prima dello stop.',
+    descrizione: 'Un amico scrive di nascosto chi sei, tu tieni il telefono in fronte e indovini con domande sì o no.',
     icona: 'fronte',
     colore: '#ffd166',
     giocatori: '2+ giocatori',
@@ -43,10 +43,10 @@ export const giochi: Gioco[] = [
   {
     slug: 'categorie',
     nome: 'Categorie',
-    descrizione: 'Nomi, cose, città: il telefono estrae la lettera e tiene il tempo, voi scrivete più veloci che potete.',
+    descrizione: 'Nomi, cose, città: un telefono fa da arbitro, gli altri scrivono le risposte sul proprio telefono o su carta.',
     icona: 'lettera',
     colore: '#6fd6a2',
-    giocatori: '2+ giocatori, carta e penna',
+    giocatori: '2+ giocatori, un telefono a testa o carta',
   },
 ];
 

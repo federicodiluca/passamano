@@ -24,7 +24,8 @@
     "@fontsource/atkinson-hyperlegible": "^5.3.1",
     "@vite-pwa/astro": "^2.0.5",
     "astro": "^7.5.2",
-    "preact": "^11.3.0"
+    "preact": "^11.3.0",
+    "qrcode-generator": "^2.0.4"
   },
   "type": "module",
   "private": true
