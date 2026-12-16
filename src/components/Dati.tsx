@@ -78,6 +78,33 @@ const GRUPPI: Gruppo[] = [
       return n ? `punteggi di ${n} giocatori` : 'nessun punteggio';
     },
   },
+  {
+    id: 'vietate',
+    nome: 'Parole vietate',
+    icona: 'vietato',
+    colore: '#ff6b8a',
+    descrizione: 'Squadre, carte già uscite e impostazioni.',
+    chiavi: [],
+    conta: () => conteggio('vietate:usate', 'carta già uscita', 'carte già uscite'),
+  },
+  {
+    id: 'treround',
+    nome: 'Tre round',
+    icona: 'carte',
+    colore: '#c9a7ff',
+    descrizione: 'Squadre e impostazioni.',
+    chiavi: [],
+    conta: () => 'impostazioni salvate',
+  },
+  {
+    id: 'onda',
+    nome: 'Sulla stessa onda',
+    icona: 'onda',
+    colore: '#ff9f6b',
+    descrizione: 'Scale già uscite e numero di giri.',
+    chiavi: [],
+    conta: () => conteggio('onda:usate', 'scala già uscita', 'scale già uscite'),
+  },
 ];
 
 function chiaviDi(g: Gruppo): string[] {
