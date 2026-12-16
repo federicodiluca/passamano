@@ -1,0 +1,31 @@
+{
+  "name": "passamano",
+  "version": "1.0.0",
+  "description": "Giochi di gruppo da fare con un solo telefono",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/federicodiluca/passamano.git"
+  },
+  "keywords": [],
+  "author": "Federico Di Luca",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/federicodiluca/passamano/issues"
+  },
+  "homepage": "https://github.com/federicodiluca/passamano#readme",
+  "dependencies": {
+    "@astrojs/preact": "^6.1.7",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource/atkinson-hyperlegible": "^5.3.1",
+    "@vite-pwa/astro": "^2.0.5",
+    "astro": "^7.5.2",
+    "preact": "^11.3.0"
+  },
+  "type": "module",
+  "private": true
+}

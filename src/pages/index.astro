@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon';
+import { giochi, inArrivo } from '../data/giochi';
+---
+<Base title="Passamano">
+  <header class="hero">
+    <div class="logo"><Icon nome="logo" size={40} /></div>
+    <h1>Passamano</h1>
+    <p class="muted">Giochi di gruppo con un solo telefono. Per le serate, l'autobus e tutte le volte che serve qualcosa da fare insieme. Funziona anche offline.</p>
+  </header>
+
+  <ul class="giochi">
+    {giochi.map((g) => (
+      <li>
+        <a class="gioco" href={`/${g.slug}`} style={`--c:${g.colore}`}>
+          <span class="ico"><Icon nome={g.icona} size={30} /></span>
+          <span class="testo">
+            <span class="nome">{g.nome}</span>
+            <span class="desc">{g.descrizione}</span>
+            <span class="meta"><Icon nome="persone" size={16} /> {g.giocatori}</span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <p class="sezione-titolo">In arrivo</p>
+  <ul class="arrivo">
+    {inArrivo.map((g) => (
+      <li><strong>{g.nome}</strong> <span class="muted">{g.descrizione}</span></li>
+    ))}
+  </ul>
+
+  <footer class="muted small center">
+    Fatto da <a href="https://federicodiluca.com">Federico Di Luca</a>. Aggiungilo alla schermata Home per averlo sempre a portata di mano.
+  </footer>
+</Base>
+
+<style>
+  .hero { padding: 28px 0 10px; }
+  .logo {
+    width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center; margin-bottom: 14px;
+    background: var(--accent); color: var(--accent-ink); transform: rotate(-6deg);
+  }
+  .hero h1 { font-size: 2.6rem; }
+  .giochi { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 12px; }
+  .gioco {
+    display: flex; gap: 16px; align-items: flex-start; text-decoration: none; padding: 18px;
+    border-radius: 22px; background: var(--card); border: 1px solid var(--line);
+    border-left: 5px solid var(--c);
+  }
+  .gioco:active { transform: scale(.99); }
+  .ico {
+    flex: none; width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center;
+    background: color-mix(in srgb, var(--c) 18%, transparent); color: var(--c);
+  }
+  .testo { display: grid; gap: 4px; }
+  .nome { font: 750 1.35rem var(--font-display); }
+  .desc { color: var(--muted); font-size: .95rem; }
+  .meta { display: inline-flex; gap: 6px; align-items: center; font-size: .85rem; color: var(--c); font-weight: 700; }
+  .arrivo { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 8px; }
+  .arrivo li { background: var(--bg-2); border: 1px dashed var(--line); border-radius: 14px; padding: 10px 14px; font-size: .95rem; }
+  footer a { color: var(--text); }
+</style>

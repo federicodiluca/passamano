@@ -1,0 +1,41 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon';
+
+interface Props {
+  title: string;
+  description?: string;
+  back?: boolean;
+  colore?: string;
+}
+const { title, description = 'Giochi di gruppo da fare con un solo telefono: Impostore, Storie Nere, Lupi e altri.', back = false, colore } = Astro.props;
+const fullTitle = title === 'Passamano' ? 'Passamano: giochi da fare con un solo telefono' : `${title} · Passamano`;
+---
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#15131c" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <script is:inline src="/registerSW.js"></script>
+  </head>
+  <body style={colore ? `--accent:${colore}` : undefined}>
+    <div class="wrap">
+      {back && (
+        <nav class="topbar">
+          <a href="/" aria-label="Torna ai giochi"><Icon nome="indietro" /></a>
+          <span class="titolo">{title}</span>
+        </nav>
+      )}
+      <slot />
+    </div>
+  </body>
+</html>

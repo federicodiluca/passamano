@@ -1,0 +1,43 @@
+export type Gioco = {
+  slug: string;
+  nome: string;
+  descrizione: string;
+  icona: string;
+  colore: string;
+  giocatori: string;
+};
+
+export const giochi: Gioco[] = [
+  {
+    slug: 'impostore',
+    nome: 'Impostore',
+    descrizione: 'Tutti conoscono la parola segreta, tranne uno. Scovatelo prima che capisca di cosa parlate.',
+    icona: 'maschera',
+    colore: '#ff7a6b',
+    giocatori: '3-12 giocatori',
+  },
+  {
+    slug: 'storie-nere',
+    nome: 'Storie Nere',
+    descrizione: 'Un enigma, una soluzione che conosce solo il narratore e tante domande a cui si risponde sì o no.',
+    icona: 'storie',
+    colore: '#b993ff',
+    giocatori: '2+ giocatori',
+  },
+  {
+    slug: 'lupi',
+    nome: 'Lupi',
+    descrizione: 'Di notte i lupi colpiscono, di giorno il villaggio vota. Il telefono distribuisce i ruoli e guida il narratore.',
+    icona: 'luna',
+    colore: '#7cc6ff',
+    giocatori: '5-20 giocatori',
+  },
+];
+
+export const inArrivo = [
+  { nome: 'Chi sono?', descrizione: 'telefono sulla fronte, gli altri ti aiutano a indovinare' },
+  { nome: 'Parole vietate', descrizione: 'fai indovinare una parola senza dire quelle proibite' },
+  { nome: 'Tre round', descrizione: 'descrivi, poi una parola sola, poi mimo' },
+  { nome: 'Lunghezza d\'onda', descrizione: 'indovinate dove sta un indizio su una scala' },
+  { nome: 'Categorie', descrizione: 'lettera a caso e timer: nomi, cose, città' },
+];
