@@ -102,4 +102,34 @@ export const categorie: Categoria[] = [
       ['Torta', 'Pasticcini'], ['Regalo', 'Biglietto d\'auguri'], ['Sagra', 'Fiera'], ['Karaoke', 'Concerto'],
     ],
   },
+  {
+    id: 'scuola',
+    nome: 'Scuola',
+    coppie: [
+      ['Lavagna', 'LIM'], ['Zaino', 'Astuccio'], ['Interrogazione', 'Verifica'], ['Ricreazione', 'Mensa'],
+      ['Preside', 'Bidello'], ['Pagella', 'Registro'], ['Gita', 'Uscita didattica'], ['Compiti', 'Ripasso'],
+      ['Matematica', 'Fisica'], ['Storia', 'Geografia'], ['Penna', 'Matita'], ['Gomma', 'Bianchetto'],
+      ['Diario', 'Quaderno'], ['Palestra', 'Laboratorio'], ['Esame', 'Maturità'], ['Campanella', 'Appello'],
+    ],
+  },
+  {
+    id: 'musica',
+    nome: 'Musica',
+    coppie: [
+      ['Chitarra', 'Basso'], ['Pianoforte', 'Organo'], ['Violino', 'Violoncello'], ['Batteria', 'Tamburo'],
+      ['Concerto', 'Festival'], ['Rap', 'Trap'], ['Opera', 'Musical'], ['Coro', 'Orchestra'],
+      ['Tromba', 'Sassofono'], ['Flauto', 'Clarinetto'], ['Cuffie', 'Casse'], ['Vinile', 'Cassetta'],
+      ['Ritornello', 'Strofa'], ['Microfono', 'Amplificatore'], ['Discoteca', 'Sala prove'], ['Ninna nanna', 'Serenata'],
+    ],
+  },
+  {
+    id: 'vestiti',
+    nome: 'Vestiti',
+    coppie: [
+      ['Maglione', 'Felpa'], ['Jeans', 'Pantaloni della tuta'], ['Cappotto', 'Piumino'], ['Sciarpa', 'Cravatta'],
+      ['Scarpe da ginnastica', 'Stivali'], ['Infradito', 'Sandali'], ['Cappello', 'Berretto'], ['Guanti', 'Muffole'],
+      ['Gonna', 'Vestito'], ['Pigiama', 'Accappatoio'], ['Costume', 'Bikini'], ['Cintura', 'Bretelle'],
+      ['Occhiali da sole', 'Occhiali da vista'], ['Calzini', 'Collant'], ['Camicia', 'Polo'], ['Grembiule', 'Tuta da lavoro'],
+    ],
+  },
 ];
