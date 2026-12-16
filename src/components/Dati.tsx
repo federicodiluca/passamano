@@ -26,8 +26,8 @@ const GRUPPI: Gruppo[] = [
     nome: 'Giocatori',
     icona: 'persone',
     colore: 'var(--accent)',
-    descrizione: 'I nomi inseriti, condivisi da tutti i giochi.',
-    chiavi: ['giocatori'],
+    descrizione: 'I nomi inseriti e i gruppi salvati, condivisi da tutti i giochi.',
+    chiavi: ['giocatori', 'gruppi'],
     conta: () => conteggio('giocatori', 'nome', 'nomi'),
   },
   {
