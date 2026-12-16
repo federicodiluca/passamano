@@ -4,6 +4,7 @@ import Giocatori from './Giocatori';
 import PassaTelefono from './PassaTelefono';
 import Timer from './Timer';
 import { categorie } from '../data/parole';
+import { ICONE } from '../data/mazzi';
 import { aCaso, leggi, scrivi, usePersistito, useSchermoAcceso, mescola } from '../lib/util';
 
 type Modalita = 'classica' | 'undercover';
@@ -166,10 +167,10 @@ export default function Impostore() {
         <h3>Modalità</h3>
         <div class="chips" style="margin-bottom:12px">
           <button class="chip" aria-pressed={modalita === 'classica'} onClick={() => setModalita('classica')}>
-            Classica
+            <Icon nome="maschera" size={16} /> Classica
           </button>
           <button class="chip" aria-pressed={modalita === 'undercover'} onClick={() => setModalita('undercover')}>
-            Undercover
+            <Icon nome="occhioChiuso" size={16} /> Undercover
           </button>
         </div>
         {modalita === 'classica' && (
@@ -216,6 +217,7 @@ export default function Impostore() {
                 aria-pressed={on}
                 onClick={() => setCatIds(on ? catIds.filter((x) => x !== c.id) : [...catIds, c.id])}
               >
+                <Icon nome={ICONE[c.id] ?? 'dado'} size={16} />
                 {c.nome}
               </button>
             );

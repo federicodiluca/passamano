@@ -1,18 +1,13 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import Icon from './Icon';
 import Giocatori from './Giocatori';
-import { mazzi } from '../data/mazzi';
+import { mazzi, ICONE as ICONE_MAZZI } from '../data/mazzi';
 import { aCaso, mescola, usePersistito, useSchermoAcceso, suona, sbloccaAudio, vibra, leggi, scrivi, formattaTempo } from '../lib/util';
 
 type Modalita = 'scritta' | 'mazzo';
 type Fase = 'setup' | 'scrivi' | 'pronto' | 'conto' | 'gioco' | 'esito' | 'riepilogo';
 type Esito = { parola: string; ok: boolean };
 type Round = { chi: string; scrittore: string; parola: string; ok: boolean; secondi: number; domande: number };
-
-const ICONE_MAZZI: Record<string, string> = {
-  personaggi: 'corona', storici: 'clessidra', azioni: 'maschera2', cibo: 'forchetta', animali: 'zampa', luoghi: 'pin',
-  casa: 'casa', mestieri: 'valigetta', sport: 'palla', trasporti: 'bus', natura: 'foglia', feste: 'regalo',
-};
 
 async function schermoIntero(on: boolean) {
   try {

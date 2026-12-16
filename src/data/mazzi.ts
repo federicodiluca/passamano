@@ -47,4 +47,10 @@ const azioni: Mazzo = {
   ],
 };
 
+/** Icona per ogni mazzo o categoria (stessi id dell'Impostore). */
+export const ICONE: Record<string, string> = {
+  personaggi: 'corona', storici: 'clessidra', azioni: 'maschera2', cibo: 'forchetta', animali: 'zampa', luoghi: 'pin',
+  casa: 'casa', mestieri: 'valigetta', sport: 'palla', trasporti: 'bus', natura: 'foglia', feste: 'regalo',
+};
+
 export const mazzi: Mazzo[] = [personaggi, storici, azioni, ...daImpostore];
