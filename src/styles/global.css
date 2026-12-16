@@ -207,3 +207,9 @@ input.codice { text-transform: uppercase; text-align: center; min-height: 56px; 
 .voti .chip { min-width: 52px; justify-content: center; }
 button.scelta { all: unset; box-sizing: border-box; display: flex; gap: 14px; align-items: center; width: 100%; cursor: pointer; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-bottom: 12px; }
 button.scelta:active { transform: scale(.99); }
+
+/* Sulla stessa onda */
+.quadrante { display: block; width: 100%; max-width: 420px; margin: 0 auto; user-select: none; -webkit-user-select: none; }
+.estremi { display: flex; justify-content: space-between; gap: 12px; font: 700 1rem var(--font-display); margin: 6px 0 4px; }
+.estremi span { display: inline-flex; align-items: center; gap: 4px; max-width: 48%; }
+.estremi span:last-child { text-align: right; justify-content: flex-end; }

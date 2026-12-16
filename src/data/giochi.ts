@@ -48,10 +48,17 @@ export const giochi: Gioco[] = [
     colore: '#6fd6a2',
     giocatori: '2+ giocatori, un telefono a testa o carta',
   },
+  {
+    slug: 'onda',
+    nome: 'Sulla stessa onda',
+    descrizione: 'Uno vede di nascosto un punto su una scala tra due estremi e dà un indizio: gli altri devono centrarlo.',
+    icona: 'onda',
+    colore: '#ff9f6b',
+    giocatori: '2+ giocatori, tutti insieme',
+  },
 ];
 
 export const inArrivo = [
   { nome: 'Parole vietate', descrizione: 'fai indovinare una parola senza dire quelle proibite' },
   { nome: 'Tre round', descrizione: 'descrivi, poi una parola sola, poi mimo' },
-  { nome: 'Lunghezza d\'onda', descrizione: 'indovinate dove sta un indizio su una scala' },
 ];
