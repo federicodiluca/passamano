@@ -32,12 +32,16 @@ import Installa from '../components/Installa';
     ))}
   </ul>
 
+  {inArrivo.length > 0 && (
+    <>
   <p class="sezione-titolo">In arrivo</p>
   <ul class="arrivo">
     {inArrivo.map((g) => (
       <li><strong>{g.nome}</strong> <span class="muted">{g.descrizione}</span></li>
     ))}
   </ul>
+    </>
+  )}
 
   <footer class="muted small center">
     Fatto da <a href="https://federicodiluca.com">Federico Di Luca</a>. Aggiungilo alla schermata Home per averlo sempre a portata di mano.

@@ -56,9 +56,23 @@ export const giochi: Gioco[] = [
     colore: '#ff9f6b',
     giocatori: '2+ giocatori, tutti insieme',
   },
+  {
+    slug: 'parole-vietate',
+    nome: 'Parole vietate',
+    descrizione: 'Fai indovinare una parola alla tua squadra senza dire le cinque parole proibite. Un avversario controlla.',
+    icona: 'vietato',
+    colore: '#ff6b8a',
+    giocatori: '4+ giocatori, a squadre',
+  },
+  {
+    slug: 'tre-round',
+    nome: 'Tre round',
+    descrizione: 'Ognuno scrive qualche nome, poi si fa indovinare: prima descrivendo, poi con una parola sola, poi a gesti.',
+    icona: 'carte',
+    colore: '#c9a7ff',
+    giocatori: '4+ giocatori, a squadre',
+  },
 ];
 
 export const inArrivo = [
-  { nome: 'Parole vietate', descrizione: 'fai indovinare una parola senza dire quelle proibite' },
-  { nome: 'Tre round', descrizione: 'descrivi, poi una parola sola, poi mimo' },
 ];
