@@ -9,4 +9,5 @@ soluzione: |-
 indizi:
   - "Il problema è nell'ascensore, non nelle scale."
   - "L'ombrello serve a qualcosa di diverso dal ripararsi."
+nascosta: true
 ---

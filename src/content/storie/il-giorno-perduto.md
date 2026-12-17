@@ -16,4 +16,5 @@ indizi:
   - "Hanno fatto qualcosa che nessuno aveva mai fatto prima."
 nota: |-
   Vero. È lo stesso motivo per cui oggi esiste la linea del cambiamento di data, nel Pacifico.
+nascosta: true
 ---

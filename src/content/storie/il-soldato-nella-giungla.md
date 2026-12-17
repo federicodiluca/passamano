@@ -16,4 +16,5 @@ indizi:
   - "Siamo nel Pacifico, dopo la Seconda guerra mondiale."
 nota: |-
   Vero: Onoda si arrese il 9 marzo 1974. Tornato in Giappone, scrisse un libro sui suoi anni nella giungla.
+nascosta: true
 ---

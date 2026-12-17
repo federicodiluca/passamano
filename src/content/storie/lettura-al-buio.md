@@ -9,4 +9,5 @@ soluzione: |-
 indizi:
   - "A lui la luce non serve mai."
   - "Legge con le dita."
+nascosta: true
 ---

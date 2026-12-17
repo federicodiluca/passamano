@@ -15,4 +15,5 @@ indizi:
   - "Il cane abbaia anche alle persone che vede spesso, ma non a tutti."
 nota: |-
   Vero o leggenda? È un'idea resa famosa da un racconto di Sherlock Holmes, "Silver Blaze", dove il cane che non abbaia è la chiave del mistero.
+nascosta: true
 ---

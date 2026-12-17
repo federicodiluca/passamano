@@ -10,4 +10,5 @@ indizi:
   - "L'impiegato sapeva qualcosa del viaggio."
   - "Pensate a cosa vende un'agenzia di viaggi."
   - "Uno dei due non doveva tornare."
+nascosta: true
 ---

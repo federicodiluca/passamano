@@ -9,4 +9,5 @@ soluzione: |-
 indizi:
   - "Nessuno ha tagliato i pesci."
   - "Una persona ha due ruoli."
+nascosta: true
 ---

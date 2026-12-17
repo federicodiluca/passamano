@@ -12,4 +12,5 @@ indizi:
   - "Le scarpe gli facevano male."
 nota: |-
   Vero: è un trucco che funziona davvero, ma meglio non provarlo con scarpe delicate o di pelle pregiata.
+nascosta: true
 ---

@@ -10,4 +10,5 @@ indizi:
   - "Otto non è una persona."
   - "È piccolissimo e d'estate dà molto fastidio."
   - "La luce era una trappola."
+nascosta: true
 ---

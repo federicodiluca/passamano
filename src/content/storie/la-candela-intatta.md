@@ -12,4 +12,5 @@ indizi:
   - "Conta l'ora del racconto."
   - "In casa non c'era elettricità."
   - "Guardate la candela."
+nascosta: true
 ---

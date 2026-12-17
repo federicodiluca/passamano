@@ -9,4 +9,5 @@ soluzione: |-
 indizi:
   - "La risposta è più semplice di quanto pensi."
   - "Prima di accendere qualsiasi cosa..."
+nascosta: true
 ---

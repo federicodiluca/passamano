@@ -12,6 +12,8 @@ const storie = defineCollection({
     soluzione: z.string(),
     indizi: z.array(z.string()).default([]),
     nota: z.string().optional(),
+    // storie ancora da rivedere: non compaiono nel gioco
+    nascosta: z.boolean().default(false),
   }),
 });
 

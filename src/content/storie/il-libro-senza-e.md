@@ -12,4 +12,5 @@ indizi:
   - "Il titolo significa \"La scomparsa\"."
 nota: |-
   Vero. Si chiama lipogramma. Anche la traduzione italiana è un lipogramma: rinuncia alla lettera I.
+nascosta: true
 ---

@@ -14,4 +14,5 @@ indizi:
   - "È una questione di matematica, non di fortuna."
 nota: |-
   Vero: è uno dei risultati più sorprendenti del calcolo delle probabilità.
+nascosta: true
 ---

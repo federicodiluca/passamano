@@ -9,4 +9,5 @@ soluzione: |-
 indizi:
   - "L'altezza della scala conta meno di quanto pensi."
   - "Conta da che punto è caduto."
+nascosta: true
 ---

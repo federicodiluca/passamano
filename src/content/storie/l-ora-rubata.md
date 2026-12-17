@@ -10,4 +10,5 @@ indizi:
   - "Nessun orologio era rotto."
   - "Succede una notte sola all'anno."
   - "Qualcuno, quella notte, ha spostato le lancette di tutti."
+nascosta: true
 ---

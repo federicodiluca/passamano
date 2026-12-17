@@ -9,4 +9,5 @@ soluzione: |-
 indizi:
   - "Non serve toccare il ponte."
   - "Si può abbassare il camion."
+nascosta: true
 ---

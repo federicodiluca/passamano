@@ -10,4 +10,5 @@ indizi:
   - "Gli orologi funzionano tutti."
   - "Ha attraversato un oceano."
   - "C'è una linea immaginaria dove cambia la data."
+nascosta: true
 ---

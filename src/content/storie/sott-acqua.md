@@ -9,4 +9,5 @@ soluzione: |-
 indizi:
   - "Nessuno si è fatto male."
   - "Si parla di un'immagine."
+nascosta: true
 ---

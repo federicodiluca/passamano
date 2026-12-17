@@ -12,4 +12,5 @@ indizi:
   - "Le cinture colorate sono un'invenzione più recente di quanto si pensi."
 nota: |-
   Vero o leggenda? Leggenda: è una bella storia, ma le cinture colorate nacquero come sistema di gradi.
+nascosta: true
 ---

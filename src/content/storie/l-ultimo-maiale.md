@@ -11,4 +11,5 @@ indizi:
   - "Il maiale era un messaggio per il nemico."
 nota: |-
   Vero o leggenda? È la leggenda di Dama Carcas, che secondo la tradizione salvò così Carcassonne. Non ci sono prove che sia andata davvero così.
+nascosta: true
 ---

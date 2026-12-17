@@ -12,4 +12,5 @@ indizi:
   - "Siamo agli inizi del Novecento, alle Olimpiadi."
 nota: |-
   Vero. L'anno dopo Lorz vinse la maratona di Boston, questa volta correndo davvero.
+nascosta: true
 ---

@@ -12,4 +12,5 @@ indizi:
   - "Siamo nel mondo antico, tra dèi e mitologia."
 nota: |-
   Vero: l'obolo di Caronte è documentato in molte tombe greche, anche se non tutti seguivano l'usanza.
+nascosta: true
 ---

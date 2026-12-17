@@ -16,4 +16,5 @@ indizi:
   - "È un oggetto da ufficio, spesso giallo."
 nota: |-
   Vero, ed è uno degli esempi più citati di scoperta per caso.
+nascosta: true
 ---

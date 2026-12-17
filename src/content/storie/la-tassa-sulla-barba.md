@@ -3,13 +3,15 @@ titolo: "La tassa sulla barba"
 difficolta: 3
 tema: storia
 enigma: |-
-  Un uomo esce di casa sempre con una piccola moneta speciale in tasca. Se la dimentica, rischia che uno sconosciuto gli tagli qualcosa in mezzo alla strada.
+  Un uomo esce di casa e gli si avvicinano due guardie. Lui impallidisce. Le guardie lo fermano e gli tagliano la barba.
 soluzione: |-
-  È la Russia di Pietro il Grande. Tornato da un lungo viaggio nell'Europa occidentale, nel 1698 lo zar volle modernizzare il paese anche nell'aspetto: impose di radersi la barba, simbolo della vecchia Russia. Chi voleva tenerla doveva pagare una tassa e mostrare il gettone che lo dimostrava.
+  La moneta era un gettone che dimostrava di aver pagato la tassa sulla barba, e l'uomo viveva nella Russia di Pietro il Grande.
+
+  Nel 1698 lo zar tornò da un lungo viaggio nell'Europa occidentale deciso a modernizzare il paese, anche nell'aspetto. La barba lunga era il simbolo della vecchia Russia, e lui stesso la tagliò di persona ad alcuni nobili durante un ricevimento. Qualche anno dopo arrivò una tassa vera e propria: chi voleva tenersi la barba pagava ogni anno e riceveva un gettone di rame da portare sempre con sé. Chi veniva trovato con la barba e senza gettone poteva essere rasato sul posto.
 indizi:
-  - "La barba era vista come un simbolo del passato."
-  - "Lo voleva un sovrano che ammirava l'Europa occidentale."
-  - "Siamo in Russia."
+  - "Aveva dimenticato a casa una cosa piccola ma importante."
+  - "Le guardie applicavano una legge."
+  - "Il sovrano voleva un paese più moderno, anche nell'aspetto."
 nota: |-
   Vero: i gettoni della tassa sulla barba esistono ancora nei musei.
 ---

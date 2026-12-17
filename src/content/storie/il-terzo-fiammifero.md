@@ -12,4 +12,5 @@ indizi:
   - "Qualcuno stava guardando dall'altra parte."
 nota: |-
   Vero o leggenda? La superstizione si diffuse tra i soldati nelle guerre del Novecento. Che sia nata davvero così è incerto.
+nascosta: true
 ---

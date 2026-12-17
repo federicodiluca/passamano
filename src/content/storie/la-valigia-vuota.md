@@ -9,4 +9,5 @@ soluzione: |-
 indizi:
   - "Non ha dimenticato di fare i bagagli."
   - "La valigia al ritorno era piena."
+nascosta: true
 ---

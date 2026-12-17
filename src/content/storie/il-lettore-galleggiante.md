@@ -11,4 +11,5 @@ indizi:
   - "Il segreto è il sale."
 nota: |-
   Vero, ed è una foto che fanno quasi tutti i turisti. Attenzione agli occhi: il sale brucia moltissimo.
+nascosta: true
 ---

@@ -12,4 +12,5 @@ indizi:
   - "Il punto è il polso della giacca."
 nota: |-
   Vero o leggenda? La storia viene attribuita a Napoleone o a Federico il Grande, ma non ci sono prove: è considerata una leggenda.
+nascosta: true
 ---

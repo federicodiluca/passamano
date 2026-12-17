@@ -16,4 +16,5 @@ indizi:
   - "La città è una capitale dell'Europa centrale."
 nota: |-
   Vero. Il modo in cui si salvarono non è certo: le due versioni vengono dalle due parti in guerra.
+nascosta: true
 ---

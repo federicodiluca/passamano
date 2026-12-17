@@ -12,4 +12,5 @@ indizi:
   - "Dall'alto poteva cadere qualcosa."
 nota: |-
   Vero o leggenda? Caldo e intimità sono i motivi certi. La storia degli animali che cadevano dai tetti di paglia è in gran parte una leggenda moderna.
+nascosta: true
 ---

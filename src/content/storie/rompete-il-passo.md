@@ -13,4 +13,5 @@ indizi:
   - "Un ponte può dondolare come un'altalena."
 nota: |-
   Vero: il ponte di Broughton, in Inghilterra. Nessuno morì, ma da allora la regola è rimasta.
+nascosta: true
 ---

@@ -16,4 +16,5 @@ indizi:
   - "Il furto rese il quadro ancora più famoso."
 nota: |-
   Vero. Molti storici dicono che fu proprio il furto a trasformare la Gioconda nel quadro più celebre del mondo.
+nascosta: true
 ---

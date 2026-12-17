@@ -14,4 +14,5 @@ indizi:
   - "Il calendario che usiamo oggi ha un nome legato a un papa."
 nota: |-
   Vero: il calendario gregoriano entrò in vigore così in Italia, Spagna e Portogallo. Altri paesi lo adottarono secoli dopo, l'Inghilterra nel 1752.
+nascosta: true
 ---

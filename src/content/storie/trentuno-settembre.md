@@ -12,4 +12,5 @@ indizi:
   - "La calligrafia e la firma sono imitate benissimo."
   - "Il problema è in un numero."
   - "Trenta giorni ha novembre, con april, giugno e..."
+nascosta: true
 ---

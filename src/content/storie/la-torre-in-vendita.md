@@ -16,4 +16,5 @@ indizi:
   - "Il venditore non era chi diceva di essere."
 nota: |-
   Vero, anche se alcuni dettagli vengono dai racconti di Lustig stesso, che non era proprio una fonte affidabile.
+nascosta: true
 ---

@@ -12,4 +12,5 @@ indizi:
   - "Il colpevole conosce bene la signora."
 nota: |-
   Vero: lo scherzo del nano viaggiatore è stato fatto davvero molte volte, ed è diventato famoso anche grazie al film "Il favoloso mondo di Amélie".
+nascosta: true
 ---

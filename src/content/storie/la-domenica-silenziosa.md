@@ -12,4 +12,5 @@ indizi:
   - "Riccardo non è un cantante."
   - "Canta all'alba, come da tradizione."
   - "Il brodo c'entra eccome."
+nascosta: true
 ---

@@ -11,4 +11,5 @@ soluzione: |-
 indizi:
   - "Guardate bene l'ombrello."
   - "Fuori piove a dirotto."
+nascosta: true
 ---

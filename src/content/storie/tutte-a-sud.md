@@ -9,4 +9,5 @@ soluzione: |-
 indizi:
   - "Conta dove si trova la casa."
   - "C'è un solo posto sulla Terra dove funziona."
+nascosta: true
 ---

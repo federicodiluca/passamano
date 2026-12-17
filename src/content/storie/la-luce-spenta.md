@@ -9,4 +9,5 @@ soluzione: |-
 indizi:
   - "Non era la luce di casa sua."
   - "Le vittime erano in mare."
+nascosta: true
 ---

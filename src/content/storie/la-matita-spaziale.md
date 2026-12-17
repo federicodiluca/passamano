@@ -12,4 +12,5 @@ indizi:
   - "Il problema riguarda anche la sicurezza."
 nota: |-
   Vero o leggenda? Si racconta che la NASA spese milioni per la penna mentre i russi usavano la matita: è una leggenda. La penna fu sviluppata da un'azienda privata, e la comprarono sia gli americani sia i sovietici.
+nascosta: true
 ---

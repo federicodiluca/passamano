@@ -12,4 +12,5 @@ indizi:
   - "Nessun cammello viene tagliato o venduto."
   - "Il saggio aggiunge qualcosa e poi lo toglie."
   - "Le tre frazioni non arrivano a fare un intero."
+nascosta: true
 ---

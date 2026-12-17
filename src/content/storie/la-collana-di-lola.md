@@ -12,4 +12,5 @@ indizi:
   - "Lola ha quattro zampe."
 nota: |-
   Vero: le gattaiole con medaglietta magnetica o microchip servono proprio a far entrare solo il gatto di casa.
+nascosta: true
 ---

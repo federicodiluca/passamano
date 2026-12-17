@@ -9,4 +9,5 @@ soluzione: |-
 indizi:
   - "Il giornale parla dell'autobus."
   - "Perderlo è stata una fortuna."
+nascosta: true
 ---

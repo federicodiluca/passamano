@@ -11,4 +11,5 @@ indizi:
   - "Il pericolo veniva dal cielo."
 nota: |-
   Vero o leggenda? Vero: l'usanza di suonare le campane contro i temporali è durata secoli e molti campanari morirono fulminati, prima che arrivassero i parafulmini.
+nascosta: true
 ---

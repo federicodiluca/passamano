@@ -9,4 +9,5 @@ soluzione: |-
 indizi:
   - "Non è arrivato lì camminando."
   - "Lo zaino doveva aprirsi."
+nascosta: true
 ---

@@ -16,4 +16,5 @@ indizi:
   - "Siamo durante la guerra fredda, dalla parte sovietica."
 nota: |-
   Vero. La storia rimase segreta per anni e venne fuori solo negli anni Novanta.
+nascosta: true
 ---

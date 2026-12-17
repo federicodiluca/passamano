@@ -16,4 +16,5 @@ indizi:
   - "Siamo nel Seicento, in un paese famoso per i fiori."
 nota: |-
   Vero o leggenda? La tulipomania c'è stata davvero, ma secondo molti storici fu meno disastrosa di come la raccontano i libri.
+nascosta: true
 ---

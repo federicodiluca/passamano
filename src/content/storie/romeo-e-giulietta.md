@@ -9,4 +9,5 @@ soluzione: |-
 indizi:
   - "Romeo e Giulietta non sono persone."
   - "L'acqua era la loro casa."
+nascosta: true
 ---

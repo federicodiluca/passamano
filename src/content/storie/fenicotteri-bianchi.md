@@ -11,4 +11,5 @@ indizi:
   - "Pensate a cosa mangiano in natura."
 nota: |-
   Vero: tutti gli zoo aggiungono questi pigmenti al cibo dei fenicotteri.
+nascosta: true
 ---

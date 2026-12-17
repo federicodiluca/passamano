@@ -12,4 +12,5 @@ indizi:
   - "Il biglietto è vero."
   - "Il racconto dell'uomo è troppo completo."
   - "Quella sera al cinema era successo qualcosa."
+nascosta: true
 ---

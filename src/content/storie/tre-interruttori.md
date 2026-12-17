@@ -10,4 +10,5 @@ indizi:
   - "Non usa specchi né aiutanti."
   - "La lampadina dà più di un'informazione."
   - "Usa il tatto, non solo la vista."
+nascosta: true
 ---

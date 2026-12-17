@@ -11,4 +11,5 @@ indizi:
   - "Si può bruciare anche con il freddo."
 nota: |-
   Vero: il ghiaccio secco si usa per gli effetti di nebbia e si maneggia solo con i guanti.
+nascosta: true
 ---

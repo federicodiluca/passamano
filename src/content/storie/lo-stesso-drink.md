@@ -10,4 +10,5 @@ indizi:
   - "Il tempo è importante."
   - "All'inizio il veleno non era nella bevanda."
   - "Nel bicchiere qualcosa cambia con il tempo."
+nascosta: true
 ---

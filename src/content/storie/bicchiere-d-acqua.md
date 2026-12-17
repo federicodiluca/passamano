@@ -9,4 +9,5 @@ soluzione: |-
 indizi:
   - "L'uomo non aveva davvero sete."
   - "Il barista gli ha fatto un favore."
+nascosta: true
 ---

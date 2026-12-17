@@ -11,4 +11,5 @@ indizi:
   - "Pensate a chi può fare il chirurgo."
 nota: |-
   Sembra facilissima, ma tante persone ci mettono parecchio: è un classico per parlare di stereotipi.
+nascosta: true
 ---

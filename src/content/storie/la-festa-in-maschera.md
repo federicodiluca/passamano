@@ -10,4 +10,5 @@ indizi:
   - "Il corpo era ben visibile."
   - "Gli invitati pensavano fosse uno scherzo."
   - "Conta come era vestito."
+nascosta: true
 ---

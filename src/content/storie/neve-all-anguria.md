@@ -11,4 +11,5 @@ indizi:
   - "Sono esseri viventi, ma piccolissimi."
 nota: |-
   Vero: si chiama "neve anguria" e si trova anche sulle Alpi. Meglio non mangiarla.
+nascosta: true
 ---

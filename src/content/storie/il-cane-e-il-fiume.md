@@ -9,4 +9,5 @@ soluzione: |-
 indizi:
   - "Il cane non ha nuotato."
   - "Pensate alla stagione."
+nascosta: true
 ---

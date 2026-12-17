@@ -9,4 +9,5 @@ soluzione: |-
 indizi:
   - "Non è un'automobile vera."
   - "Si gioca seduti attorno a un tavolo."
+nascosta: true
 ---

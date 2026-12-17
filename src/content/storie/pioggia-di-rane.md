@@ -11,4 +11,5 @@ indizi:
   - "Prima del temporale è successo qualcosa sopra uno stagno."
 nota: |-
   Vero o leggenda? Le piogge di animali sono state raccontate molte volte nella storia. La tromba d'aria è la spiegazione più accettata, anche se è difficile osservarla mentre succede.
+nascosta: true
 ---

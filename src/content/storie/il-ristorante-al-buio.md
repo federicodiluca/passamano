@@ -11,4 +11,5 @@ indizi:
   - "I camerieri hanno un'abilità che i clienti non hanno."
 nota: |-
   Vero: ristoranti così esistono in molte città europee, il primo aprì a Zurigo nel 1999.
+nascosta: true
 ---

@@ -12,4 +12,5 @@ indizi:
   - "Conta dove si tenevano i vestiti."
 nota: |-
   Vero o leggenda? Le garderobe esistevano davvero e la parola "guardaroba" viene da lì. Che i vestiti si tenessero vicino alla latrina contro le tarme è plausibile ma discusso. Il bouquet per coprire la puzza è quasi certamente una leggenda moderna.
+nascosta: true
 ---

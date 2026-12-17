@@ -14,4 +14,5 @@ indizi:
   - "Il pappagallo dice la verità, ma non su quella notte."
   - "Come impara a parlare un pappagallo?"
   - "Conta chi passava più tempo con l'animale."
+nascosta: true
 ---

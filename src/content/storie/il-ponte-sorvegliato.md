@@ -12,4 +12,5 @@ indizi:
   - "L'uomo si fa scoprire apposta."
   - "La guardia decide in base alla direzione in cui cammina."
   - "A metà strada, cambia qualcosa."
+nascosta: true
 ---

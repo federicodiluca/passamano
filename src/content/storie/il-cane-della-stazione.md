@@ -12,4 +12,5 @@ indizi:
   - "Siamo in Giappone."
 nota: |-
   Vero. La statua di Hachikō davanti alla stazione di Shibuya è uno dei punti di ritrovo più famosi di Tokyo.
+nascosta: true
 ---

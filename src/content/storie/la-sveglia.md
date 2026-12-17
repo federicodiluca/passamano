@@ -14,4 +14,5 @@ indizi:
   - "La sveglia era di lui, non di lei."
   - "Conta l'orario a cui suona."
   - "Chi parte di pomeriggio non ha bisogno di svegliarsi all'alba."
+nascosta: true
 ---

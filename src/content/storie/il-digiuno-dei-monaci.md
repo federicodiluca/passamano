@@ -11,4 +11,5 @@ indizi:
   - "Il viaggio è stato lunghissimo."
 nota: |-
   Vero o leggenda? È una leggenda legata alle birre forti dei monaci bavaresi. Non ci sono documenti che la confermino.
+nascosta: true
 ---

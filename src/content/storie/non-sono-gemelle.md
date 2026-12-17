@@ -9,4 +9,5 @@ soluzione: |-
 indizi:
   - "Non c'è nessun trucco sulle date."
   - "Manca qualcuno nel racconto."
+nascosta: true
 ---

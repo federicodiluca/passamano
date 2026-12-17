@@ -14,4 +14,5 @@ indizi:
   - "Il pericolo era dentro casa, non fuori."
 nota: |-
   Vero o leggenda? Sono successi casi veri di persone vissute di nascosto in casa d'altri, per esempio in Giappone nel 2008, scoperte proprio perché sparivano cibo e bevande.
+nascosta: true
 ---

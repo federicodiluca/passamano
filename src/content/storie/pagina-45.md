@@ -11,4 +11,5 @@ soluzione: |-
 indizi:
   - "Prendi un libro qualunque e guarda come sono numerate le pagine."
   - "Il problema è nel racconto dell'impiegato, non nel libro."
+nascosta: true
 ---

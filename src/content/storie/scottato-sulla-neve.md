@@ -12,4 +12,5 @@ indizi:
   - "La neve fa da specchio."
 nota: |-
   Vero: in montagna la crema solare serve anche d'inverno.
+nascosta: true
 ---

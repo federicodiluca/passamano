@@ -12,4 +12,5 @@ indizi:
   - "Il nome della pizza è quello della visitatrice."
 nota: |-
   Vero o leggenda? La visita e la lettera di ringraziamento sono famose, ma alcuni storici dubitano che la lettera sia autentica e una pizza simile esisteva già prima.
+nascosta: true
 ---

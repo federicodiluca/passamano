@@ -14,4 +14,5 @@ indizi:
   - "In quella famiglia molti erano diversi dagli altri."
 nota: |-
   Vero o leggenda? La teoria è famosissima ma gli storici la discutono: tante scale girano nell'altro verso. La storia dei Kerr mancini è una tradizione di famiglia.
+nascosta: true
 ---

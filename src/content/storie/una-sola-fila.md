@@ -11,4 +11,5 @@ soluzione: |-
 indizi:
   - "Non serve nessun trucco con le scarpe."
   - "Conta quando è caduta la neve."
+nascosta: true
 ---

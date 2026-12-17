@@ -12,4 +12,5 @@ indizi:
   - "Durante un incendio, qualcosa fa avanti e indietro tra il mare e il bosco."
 nota: |-
   Vero o leggenda? È una famosissima leggenda metropolitana: non esiste nessun caso documentato, e le prese d'acqua dei Canadair sono troppo piccole per una persona. Ma è un ottimo enigma.
+nascosta: true
 ---

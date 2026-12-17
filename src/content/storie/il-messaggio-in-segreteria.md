@@ -12,4 +12,5 @@ indizi:
   - "Il messaggio in sé è normalissimo."
   - "Lei temeva una notizia terribile."
   - "Conta l'orario del messaggio."
+nascosta: true
 ---

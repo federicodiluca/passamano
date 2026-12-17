@@ -11,4 +11,5 @@ indizi:
   - "Dove sono non c'è vento né pioggia."
 nota: |-
   Vero.
+nascosta: true
 ---

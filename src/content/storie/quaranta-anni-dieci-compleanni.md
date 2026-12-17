@@ -9,4 +9,5 @@ soluzione: |-
 indizi:
   - "Luca non ha mai saltato una festa."
   - "Il problema è nel calendario."
+nascosta: true
 ---

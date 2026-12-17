@@ -10,4 +10,5 @@ indizi:
   - "Bruno non è malato."
   - "D'inverno c'è poco da mangiare."
   - "Vive nel bosco."
+nascosta: true
 ---

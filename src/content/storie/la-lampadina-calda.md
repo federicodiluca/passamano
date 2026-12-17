@@ -12,4 +12,5 @@ indizi:
   - "Il commissario usa il tatto."
   - "Le lampadine di una volta scaldavano molto."
   - "Qualcuno ha acceso la luce dopo le sei."
+nascosta: true
 ---

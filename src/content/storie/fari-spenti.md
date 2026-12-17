@@ -9,4 +9,5 @@ soluzione: |-
 indizi:
   - "Nessuno ha detto che fosse notte."
   - "La luna non c'era, ma qualcos'altro sì."
+nascosta: true
 ---

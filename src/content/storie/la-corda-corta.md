@@ -10,4 +10,5 @@ indizi:
   - "Tagliare in due non significa per forza accorciare."
   - "Una corda è fatta di fili intrecciati."
   - "Alla fine ha una corda più lunga di quella che ha trovato."
+nascosta: true
 ---

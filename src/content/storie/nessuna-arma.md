@@ -9,4 +9,5 @@ soluzione: |-
 indizi:
   - "In un certo senso l'arma è ancora lì."
   - "Conta la temperatura della stanza."
+nascosta: true
 ---

@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import StorieNere from '../components/StorieNere';
 
-const storie = (await getCollection('storie'))
+const storie = (await getCollection('storie', ({ data }) => !data.nascosta))
   .map((s) => ({ id: s.id, ...s.data }))
   .sort((a, b) => a.difficolta - b.difficolta || a.titolo.localeCompare(b.titolo, 'it'));
 ---

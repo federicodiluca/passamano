@@ -16,4 +16,5 @@ indizi:
   - "Chi stava in alto si è salvato."
 nota: |-
   Vero. Oggi nel lago ci sono tubi che fanno uscire il gas un po' alla volta, per evitare che succeda di nuovo.
+nascosta: true
 ---

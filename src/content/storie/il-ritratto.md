@@ -9,4 +9,5 @@ soluzione: |-
 indizi:
   - "Se non hai fratelli, il figlio di tuo padre sei tu."
   - "Nel ritratto non c'è lui."
+nascosta: true
 ---

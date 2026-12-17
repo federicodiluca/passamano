@@ -9,4 +9,5 @@ soluzione: |-
 indizi:
   - "La regola parla dei cavalli, non dei cavalieri."
   - "Il consiglio riguarda i cavalli."
+nascosta: true
 ---

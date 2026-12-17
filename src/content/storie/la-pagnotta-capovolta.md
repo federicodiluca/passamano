@@ -11,4 +11,5 @@ indizi:
   - "Quella persona non era benvoluta."
 nota: |-
   Vero o leggenda? In Francia l'usanza del pane del boia è documentata, e da lì viene la superstizione di non lasciare il pane capovolto in tavola.
+nascosta: true
 ---

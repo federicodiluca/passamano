@@ -10,4 +10,5 @@ indizi:
   - "La donna stava lavorando."
   - "Non vedeva dove metteva i piedi."
   - "Si trovava molto in alto."
+nascosta: true
 ---

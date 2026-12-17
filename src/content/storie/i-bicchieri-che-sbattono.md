@@ -12,4 +12,5 @@ indizi:
   - "I due non si fidavano l'uno dell'altro."
 nota: |-
   Vero o leggenda? È la spiegazione più famosa del brindisi, ma non ci sono prove storiche: è quasi certamente una leggenda.
+nascosta: true
 ---

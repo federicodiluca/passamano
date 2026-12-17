@@ -10,4 +10,5 @@ indizi:
   - "Kiki non sapeva di stare viaggiando."
   - "La scatola è stata spostata da altri."
   - "I gatti adorano le scatole."
+nascosta: true
 ---

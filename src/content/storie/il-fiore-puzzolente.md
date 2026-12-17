@@ -12,4 +12,5 @@ indizi:
   - "Fiorisce di rado e per pochissimo."
 nota: |-
   Vero: in italiano si chiama anche "fiore cadavere".
+nascosta: true
 ---

@@ -10,4 +10,5 @@ indizi:
   - "L'auto è coperta di neve, ma non è questo il punto."
   - "Pensate a cosa dovrebbe esserci sotto un'auto ferma da prima che nevicasse."
   - "La neve cade solo dove non c'è niente sopra."
+nascosta: true
 ---

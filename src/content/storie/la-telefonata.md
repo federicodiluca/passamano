@@ -9,4 +9,5 @@ soluzione: |-
 indizi:
   - "Il problema non era l'insonnia."
   - "C'era un rumore."
+nascosta: true
 ---

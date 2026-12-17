@@ -14,4 +14,5 @@ indizi:
   - "Allora in Occidente si mangiava con le mani."
 nota: |-
   Vero o leggenda? Il racconto viene da san Pier Damiani, che criticò la principessa bizantina sposata a Venezia. La forchetta si diffuse in Italia secoli dopo, e nel resto d'Europa ancora più tardi.
+nascosta: true
 ---

@@ -16,4 +16,5 @@ indizi:
   - "I politici di solito non hanno fretta, ma stavolta sì."
 nota: |-
   Vero. Curiosità: all'epoca si pensava che il colera venisse dai cattivi odori. La teoria era sbagliata, ma le fogne funzionarono lo stesso.
+nascosta: true
 ---

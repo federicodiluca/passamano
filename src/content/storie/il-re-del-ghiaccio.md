@@ -12,4 +12,5 @@ indizi:
   - "Siamo nell'Ottocento, prima dei frigoriferi."
 nota: |-
   Vero: il commercio del ghiaccio naturale durò decenni, finché non arrivarono le macchine per produrlo.
+nascosta: true
 ---

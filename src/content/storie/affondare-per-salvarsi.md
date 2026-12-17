@@ -12,4 +12,5 @@ indizi:
   - "L'uomo era legato a una corda per un motivo."
 nota: |-
   Vero: le ordalie erano diffuse nel Medioevo. Nel 1215 il Concilio Lateranense IV vietò ai preti di parteciparvi e da allora sparirono poco a poco.
+nascosta: true
 ---

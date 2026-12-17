@@ -12,4 +12,5 @@ indizi:
   - "Il rumore di legno sostituisce un altro suono."
 nota: |-
   Vero: in molti paesi italiani la tradizione delle raganelle esiste ancora.
+nascosta: true
 ---

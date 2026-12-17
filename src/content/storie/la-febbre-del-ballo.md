@@ -16,4 +16,5 @@ indizi:
   - "Siamo nel Cinquecento."
 nota: |-
   Vero: è documentata dalle cronache della città. Le cause restano discusse e anche il numero dei morti è incerto.
+nascosta: true
 ---

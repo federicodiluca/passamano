@@ -11,4 +11,5 @@ indizi:
   - "In città c'era una malattia."
 nota: |-
   Vero o leggenda? Le maschere a becco esistevano davvero, ma sono del Seicento, quindi più tarde del Medioevo.
+nascosta: true
 ---

@@ -16,4 +16,5 @@ indizi:
   - "Conta da dove è stato preso."
 nota: |-
   Vero. Nel Seicento Alessandro Tassoni ne fece un poema comico, "La secchia rapita".
+nascosta: true
 ---

@@ -12,4 +12,5 @@ indizi:
   - "Una lama ha due facce."
 nota: |-
   Vero o leggenda? Lo storico greco Plutarco racconta un avvelenamento simile alla corte di Persia, molto prima del Medioevo.
+nascosta: true
 ---

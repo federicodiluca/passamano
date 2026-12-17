@@ -12,4 +12,5 @@ indizi:
   - "Esistono ancora oggi, in forma diversa, in tv."
 nota: |-
   Vero: la claque era organizzatissima nei teatri francesi dell'Ottocento. Le risate registrate della tv ne sono un po' le eredi.
+nascosta: true
 ---
