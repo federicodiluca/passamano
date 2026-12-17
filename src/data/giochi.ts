@@ -26,8 +26,8 @@ export const giochi: Gioco[] = [
     gruppo: 'segreti',
   },
   {
-    slug: 'storie-nere',
-    nome: 'Storie Nere',
+    slug: 'cosa-e-successo',
+    nome: "Cos'è successo?",
     descrizione: 'Un enigma, una soluzione che conosce solo il narratore e tante domande a cui si risponde sì o no.',
     icona: 'storie',
     colore: '#b993ff',
@@ -53,8 +53,8 @@ export const giochi: Gioco[] = [
     gruppo: 'segreti',
   },
   {
-    slug: 'categorie',
-    nome: 'Categorie',
+    slug: 'nomi-cose-citta',
+    nome: 'Nomi, cose, città',
     descrizione: 'Nomi, cose, città: un telefono fa da arbitro, gli altri scrivono le risposte sul proprio telefono o su carta.',
     icona: 'lettera',
     colore: '#6fd6a2',
@@ -71,8 +71,8 @@ export const giochi: Gioco[] = [
     gruppo: 'insieme',
   },
   {
-    slug: 'parole-vietate',
-    nome: 'Parole vietate',
+    slug: 'acqua-in-bocca',
+    nome: 'Acqua in bocca',
     descrizione: 'Fai indovinare una parola alla tua squadra senza dire le cinque parole proibite. Un avversario controlla.',
     icona: 'vietato',
     colore: '#ff6b8a',

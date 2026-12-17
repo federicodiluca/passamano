@@ -8,7 +8,7 @@ interface Props {
   back?: boolean;
   colore?: string;
 }
-const { title, description = 'Giochi di gruppo da fare con un solo telefono: Impostore, Storie Nere, Lupi e altri.', back = false, colore } = Astro.props;
+const { title, description = 'Giochi di gruppo da fare con un solo telefono: Impostore, Lupi, Chi sono?, Acqua in bocca, Nomi cose città e tanti altri.', back = false, colore } = Astro.props;
 // con build.format 'file' il percorso è /impostore.html: l'indirizzo pubblico è /impostore
 const percorso = Astro.url.pathname.replace(/\.html$/, '').replace(/(^|\/)index$/, '/');
 const canonico = new URL(percorso, Astro.site);

@@ -1,19 +1,4 @@
 ---
-import { getCollection } from 'astro:content';
-import Base from '../layouts/Base.astro';
-import StorieNere from '../components/StorieNere';
-
-const storie = (await getCollection('storie'))
-  .map((s) => ({ id: s.id, ...s.data }))
-  .sort((a, b) => a.difficolta - b.difficolta || a.titolo.localeCompare(b.titolo, 'it'));
+import Rimando from '../layouts/Rimando.astro';
 ---
-<Base title="Storie Nere" back colore="#b993ff" description="Enigmi da risolvere in gruppo con domande sì o no: storie classiche, medievali e nere, con difficoltà e indizi.">
-  <StorieNere client:load storie={storie} />
-</Base>
-
-<style is:global>
-  .testo-enigma { font-size: 1.2rem; line-height: 1.55; margin: 0; }
-  .indizio { display: flex; gap: 10px; align-items: flex-start; color: var(--text); }
-  .indizio svg { flex: none; color: var(--accent); margin-top: 2px; }
-  .soluzione { border-color: var(--accent); }
-</style>
+<Rimando a="/cosa-e-successo" />

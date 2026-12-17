@@ -9,8 +9,8 @@ icon = lambda n: re.search(rf"\n  {n}:\s*\n?\s*'([^']+)'", src).group(1)
 svg = lambda n, c, s=46: f'<svg width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="{c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{icon(n)}"/></svg>'
 fonts = root / 'node_modules'
 giochi = [('maschera', '#ff7a6b', 'Impostore'), ('luna', '#7cc6ff', 'Lupi'), ('fronte', '#ffd166', 'Chi sono?'),
-          ('storie', '#b993ff', 'Storie Nere'), ('vietato', '#ff6b8a', 'Parole vietate'), ('carte', '#c9a7ff', 'Tre round'),
-          ('lettera', '#6fd6a2', 'Categorie'), ('onda', '#ff9f6b', 'Sulla stessa onda')]
+          ('storie', '#b993ff', "Cos'è successo?"), ('vietato', '#ff6b8a', 'Acqua in bocca'), ('carte', '#c9a7ff', 'Tre round'),
+          ('lettera', '#6fd6a2', 'Nomi, cose, città'), ('onda', '#ff9f6b', 'Sulla stessa onda')]
 chips = ''.join(f'<div class="g" style="--c:{c}">{svg(n, c, 28)}<span>{t}</span></div>' for n, c, t in giochi)
 html = f"""<!doctype html><html><head><style>
 @font-face {{ font-family: B; src: url('file://{fonts}/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2'); font-weight: 200 800; }}

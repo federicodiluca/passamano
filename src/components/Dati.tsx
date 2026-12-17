@@ -34,7 +34,7 @@ const GRUPPI: Gruppo[] = [
   },
   {
     id: 'storie',
-    nome: 'Storie Nere',
+    nome: "Cos'è successo?",
     icona: 'storie',
     colore: '#b993ff',
     descrizione: 'Le spunte delle storie giocate e i filtri.',
@@ -70,7 +70,7 @@ const GRUPPI: Gruppo[] = [
   },
   {
     id: 'categorie',
-    nome: 'Categorie',
+    nome: 'Nomi, cose, città',
     icona: 'lettera',
     colore: '#6fd6a2',
     descrizione: 'Lettere uscite, punteggi, partite e fogli risposte.',
@@ -82,7 +82,7 @@ const GRUPPI: Gruppo[] = [
   },
   {
     id: 'vietate',
-    nome: 'Parole vietate',
+    nome: 'Acqua in bocca',
     icona: 'vietato',
     colore: '#ff6b8a',
     descrizione: 'Squadre, carte già uscite e impostazioni.',

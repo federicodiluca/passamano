@@ -69,7 +69,7 @@ function Arbitro({ imp, partita, setPartita, giocatori, onEsci }: {
   const intervallo = useRef<number>();
   const giro = partita.giro;
   const lettera = giro >= 0 ? letteraDelGiro(imp, giro) : '';
-  const link = typeof location !== 'undefined' ? `${location.origin}/categorie?p=${partita.codice}` : '';
+  const link = typeof location !== 'undefined' ? `${location.origin}/nomi-cose-citta?p=${partita.codice}` : '';
 
   const estrai = () => {
     sbloccaAudio();
@@ -100,7 +100,7 @@ function Arbitro({ imp, partita, setPartita, giocatori, onEsci }: {
 
   const condividi = async () => {
     try {
-      if (navigator.share) await navigator.share({ title: 'Categorie su Passamano', text: `Codice partita ${leggibile(partita.codice)}`, url: link });
+      if (navigator.share) await navigator.share({ title: 'Nomi, cose, città su Passamano', text: `Codice partita ${leggibile(partita.codice)}`, url: link });
       else {
         await navigator.clipboard.writeText(link);
         alert('Link copiato');
@@ -131,7 +131,7 @@ function Arbitro({ imp, partita, setPartita, giocatori, onEsci }: {
           </div>
         )}
         <p class="muted small" style="margin:10px 0 0">
-          Gli altri aprono Passamano, Categorie, "Ho un codice" e scrivono questo codice: avranno le stesse categorie e le
+          Gli altri aprono Passamano, Nomi cose città, "Ho un codice" e scrivono questo codice: avranno le stesse categorie e le
           stesse lettere.
         </p>
       </div>
@@ -401,7 +401,7 @@ export default function Categorie() {
       const codice = p.toUpperCase().replace(/[^A-Z0-9]/g, '');
       setFoglio((f) => (f && f.codice === codice ? f : { codice, giro: 0, risposte: {}, voti: {}, corretti: [] }));
       setVista('foglio');
-      history.replaceState(null, '', '/categorie');
+      history.replaceState(null, '', '/nomi-cose-citta');
     }
   }, []);
 

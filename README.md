@@ -11,10 +11,10 @@ Sito: https://passamano.federicodiluca.com
 | **Impostore** | Tutti vedono la parola segreta tranne l'impostore. Variante *Undercover* (parola simile) e modalità "Le scriviamo noi". 12 categorie da 30 coppie. |
 | **Lupi** | Il telefono distribuisce i ruoli e guida il narratore notte dopo notte. Ruoli: veggente, guardia, strega, medium, cacciatore, indemoniato, sindaco, gemelli, matto. Opzioni: prima notte senza vittime, ruolo rivelato alla morte. |
 | **Chi sono?** | Un amico scrive di nascosto chi sei, tu tieni il telefono in fronte e indovini con domande sì o no. Oppure mazzo a tempo. |
-| **Storie Nere** | 93 enigmi originali in 7 temi e 3 difficoltà: il narratore legge, gli altri fanno domande sì/no. |
-| **Parole vietate** | A squadre: fai indovinare la parola senza dire le cinque proibite. 90 carte. |
+| **Cos'è successo?** | 93 enigmi originali in 7 temi e 3 difficoltà: il narratore legge, gli altri fanno domande sì/no. |
+| **Acqua in bocca** | A squadre: fai indovinare la parola senza dire le cinque proibite. 90 carte. |
 | **Tre round** | A squadre: le parole scritte da voi, da far indovinare descrivendo, con una parola sola e a gesti. |
-| **Categorie** | Nomi, cose, città: un telefono fa da arbitro, gli altri si collegano con un codice e scrivono le risposte sul proprio. |
+| **Nomi, cose, città** | Nomi, cose, città: un telefono fa da arbitro, gli altri si collegano con un codice e scrivono le risposte sul proprio. |
 | **Sulla stessa onda** | Cooperativo: un indizio, una scala tra due estremi, una lancetta da centrare. |
 
 Altro: gruppi di giocatori salvati; pagina **Dati e reset** per cancellare quello che si vuole o passare giocatori, gruppi e storie giocate a un altro telefono con un QR.

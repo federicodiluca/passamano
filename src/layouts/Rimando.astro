@@ -1,0 +1,17 @@
+---
+// Pagina di rimando per gli indirizzi vecchi dei giochi rinominati (link e QR già condivisi).
+interface Props { a: string }
+const { a } = Astro.props;
+---
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0; url=${a}`} />
+    <link rel="canonical" href={a} />
+    <script is:inline define:vars={{ a }}>location.replace(a + location.search + location.hash);</script>
+    <title>Passamano</title>
+  </head>
+  <body style="background:#15131c"></body>
+</html>
