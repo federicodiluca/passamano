@@ -15,7 +15,8 @@ type Partita = {
   impostori: number[];
   primo: number;
 };
-type Fase = 'setup' | 'carte' | 'gioco' | 'fine';
+type Fase = 'setup' | 'scrivi' | 'carte' | 'gioco' | 'fine';
+type Fonte = 'mazzo' | 'nostre';
 
 function nuovaPartita(n: number, numImpostori: number, catIds: string[]): Partita {
   const scelte = categorie.filter((c) => catIds.includes(c.id));
@@ -34,25 +35,89 @@ function nuovaPartita(n: number, numImpostori: number, catIds: string[]): Partit
   return { parola, simile, categoria: cat, impostori, primo: Math.floor(Math.random() * n) };
 }
 
+/** Parola scritta da un giocatore: chi scrive non può essere l'impostore. */
+function partitaNostra(n: number, numImpostori: number, scrittore: number, parola: string, simile: string, indizio: string): Partita {
+  const candidati = [...Array(n).keys()].filter((i) => i !== scrittore);
+  const impostori = mescola(candidati).slice(0, numImpostori);
+  return { parola, simile, categoria: indizio, impostori, primo: Math.floor(Math.random() * n) };
+}
+
 export default function Impostore() {
   const [giocatori, setGiocatori] = usePersistito<string[]>('giocatori', []);
   const [catIds, setCatIds] = usePersistito<string[]>('impostore:categorie', categorie.map((c) => c.id));
   const [numImpostori, setNumImpostori] = usePersistito('impostore:numero', 1);
   const [modalita, setModalita] = usePersistito<Modalita>('impostore:modalita', 'classica');
   const [indizio, setIndizio] = usePersistito('impostore:indizio', true);
+  const [fonte, setFonte] = usePersistito<Fonte>('impostore:fonte', 'mazzo');
   const [fase, setFase] = useState<Fase>('setup');
+  const [mano, setMano] = useState(0);
+  const [bozza, setBozza] = useState({ parola: '', simile: '', indizio: '' });
   const [partita, setPartita] = useState<Partita | null>(null);
   useSchermoAcceso(fase !== 'setup');
 
   const n = giocatori.length;
   const maxImpostori = Math.max(1, Math.floor((n - 1) / 2));
   const impostoriEff = Math.min(numImpostori, maxImpostori);
-  const puoIniziare = n >= 3 && catIds.length > 0;
+  const puoIniziare = n >= 3 && (fonte === 'nostre' || catIds.length > 0);
+  const scrittore = n ? mano % n : 0;
 
   const avvia = () => {
+    if (fonte === 'nostre') {
+      setBozza({ parola: '', simile: '', indizio: '' });
+      setFase('scrivi');
+      return;
+    }
     setPartita(nuovaPartita(n, impostoriEff, catIds));
     setFase('carte');
   };
+
+  if (fase === 'scrivi') {
+    const okUndercover = modalita !== 'undercover' || bozza.simile.trim();
+    const campo = (k: 'parola' | 'simile' | 'indizio', etichetta: string, ph: string) => (
+      <div style="margin-bottom:12px">
+        <label style="font-weight:700;display:block;margin-bottom:6px">{etichetta}</label>
+        <input
+          type="text"
+          maxLength={40}
+          autoComplete="off"
+          placeholder={ph}
+          value={bozza[k]}
+          onInput={(e) => setBozza({ ...bozza, [k]: (e.target as HTMLInputElement).value })}
+        />
+      </div>
+    );
+    return (
+      <div>
+        <div class="pass" style="min-height:auto;padding:14px 0">
+          <p class="muted" style="margin:0">Gli altri non guardano. Passa il telefono a</p>
+          <div class="nome">{giocatori[scrittore]}</div>
+          <p class="muted small" style="margin:0">Scrivi la parola segreta. Giocherai anche tu, ma non potrai essere l'impostore.</p>
+        </div>
+        <div class="card">
+          {campo('parola', 'Parola segreta', 'Es. Carbonara')}
+          {modalita === 'undercover'
+            ? campo('simile', "Parola simile per l'impostore", 'Es. Amatriciana')
+            : indizio && campo('indizio', "Indizio per l'impostore (facoltativo)", 'Es. Cibo')}
+        </div>
+        <div class="stack">
+          <button
+            class="btn primary block"
+            disabled={!bozza.parola.trim() || !okUndercover}
+            onClick={() => {
+              setPartita(partitaNostra(n, impostoriEff, scrittore, bozza.parola.trim(), bozza.simile.trim(), bozza.indizio.trim()));
+              setMano(mano + 1);
+              setFase('carte');
+            }}
+          >
+            <Icon nome="occhioChiuso" /> Fatto, distribuisci
+          </button>
+          <button class="btn ghost block" onClick={() => setFase('setup')}>
+            <Icon nome="indietro" /> Indietro
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   if (fase === 'carte' && partita) {
     return (
@@ -67,7 +132,7 @@ export default function Impostore() {
               <>
                 <Icon nome="maschera" size={56} class="accent" />
                 <div class="big" style="color:var(--accent)">Sei l'impostore</div>
-                {indizio ? (
+                {indizio && partita.categoria ? (
                   <p>
                     Categoria: <strong>{partita.categoria}</strong>
                   </p>
@@ -81,7 +146,7 @@ export default function Impostore() {
             <>
               <p class="muted" style="margin:0">La parola segreta è</p>
               <div class="big">{impostore ? partita.simile : partita.parola}</div>
-              {modalita === 'classica' && <p class="muted small">Categoria: {partita.categoria}</p>}
+              {modalita === 'classica' && partita.categoria && <p class="muted small">Categoria: {partita.categoria}</p>}
             </>
           );
         }}
@@ -198,6 +263,24 @@ export default function Impostore() {
       </div>
 
       <div class="card">
+        <h3>Parole</h3>
+        <div class="chips">
+          <button class="chip" aria-pressed={fonte === 'mazzo'} onClick={() => setFonte('mazzo')}>
+            <Icon nome="dado" size={16} /> Dal mazzo
+          </button>
+          <button class="chip" aria-pressed={fonte === 'nostre'} onClick={() => setFonte('nostre')}>
+            <Icon nome="matita" size={16} /> Le scriviamo noi
+          </button>
+        </div>
+        {fonte === 'nostre' && (
+          <p class="muted small" style="margin:10px 0 0">
+            A ogni partita un giocatore diverso scrive la parola segreta{modalita === 'undercover' ? ' e quella simile' : ''}. Chi scrive gioca, ma non può essere l'impostore.
+          </p>
+        )}
+      </div>
+
+      {fonte === 'mazzo' && (
+      <div class="card">
         <div class="row" style="margin-bottom:10px">
           <h3 class="grow" style="margin:0">Categorie</h3>
           <button
@@ -224,6 +307,7 @@ export default function Impostore() {
           })}
         </div>
       </div>
+      )}
 
       <button class="btn primary block" disabled={!puoIniziare} onClick={avvia}>
         <Icon nome="play" /> Distribuisci le parole
