@@ -123,6 +123,10 @@ const GRUPPI: Gruppo[] = [
   {
     id: 'scarabocchio', nome: 'Scarabocchio', icona: 'pennello', colore: '#6fd6a2', descrizione: 'Mazzi scelti e tempo.', chiavi: [], conta: () => 'impostazioni salvate',
   },
+  {
+    id: 'carte', nome: 'Completa la frase', icona: 'ventaglio', colore: '#f3eee6', descrizione: 'La partita in corso (mano e punti) e le impostazioni.', chiavi: [],
+    conta: () => (leggi('carte:partita', null) ? 'una partita in corso' : 'impostazioni salvate'),
+  },
 ];
 
 function chiaviDi(g: Gruppo): string[] {

@@ -284,3 +284,13 @@ details.regole[open] > :not(summary) { animation: scende .3s ease-out both; }
 .strumenti { margin: 10px 0; gap: 6px; flex-wrap: nowrap; }
 .colore { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 3px solid transparent; cursor: pointer; }
 .colore.on { border-color: var(--accent); transform: scale(1.12); }
+
+/* Completa la frase */
+.carta-nera { background: #08070c; border: 2px solid #3a3448; border-radius: 22px; padding: 24px 22px; min-height: 160px; box-shadow: 0 10px 30px rgba(0,0,0,.35); animation: gira .38s cubic-bezier(.2,.8,.3,1.1) both; }
+.frase-carta { font: 700 1.35rem/1.4 var(--font-display); margin: 0; }
+.buco { color: var(--accent); border-bottom: 3px solid var(--accent); padding: 0 2px; }
+.mano { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.carta-bianca { all: unset; box-sizing: border-box; cursor: pointer; background: #f3eee6; color: #15131c; border-radius: 16px; padding: 14px; min-height: 92px; font: 700 .98rem/1.3 var(--font-body); box-shadow: 0 4px 0 rgba(0,0,0,.25); transition: transform .12s ease, box-shadow .12s ease; }
+.carta-bianca.vuota { background: transparent; color: var(--text); border: 2px dashed var(--line); box-shadow: none; display: flex; gap: 6px; align-items: center; }
+.carta-bianca.selezionata { transform: translateY(-4px) rotate(-1.5deg); box-shadow: 0 0 0 3px var(--accent), 0 8px 0 rgba(0,0,0,.25); }
+.chip.numero { min-width: 52px; min-height: 52px; font-size: 1.2rem; justify-content: center; }

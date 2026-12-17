@@ -5,7 +5,7 @@ export type Gioco = {
   icona: string;
   colore: string;
   giocatori: string;
-  gruppo: 'segreti' | 'enigmi' | 'squadre' | 'insieme';
+  gruppo: 'segreti' | 'enigmi' | 'squadre' | 'insieme' | 'telefoni';
 };
 
 export const GRUPPI = [
@@ -13,6 +13,7 @@ export const GRUPPI = [
   { id: 'enigmi', nome: 'Enigmi', nota: 'uno legge, gli altri indagano', icona: 'domanda' },
   { id: 'squadre', nome: 'A squadre', nota: 'a tempo, uno contro l\'altro', icona: 'squadre' },
   { id: 'insieme', nome: 'Tutti insieme', nota: 'si gioca in gruppo', icona: 'persone' },
+  { id: 'telefoni', nome: 'Con più telefoni', nota: 'ognuno usa il suo, collegati da un codice', icona: 'collegamento' },
 ] as const;
 
 export const giochi: Gioco[] = [
@@ -59,7 +60,7 @@ export const giochi: Gioco[] = [
     icona: 'lettera',
     colore: '#6fd6a2',
     giocatori: '2+ giocatori, un telefono a testa o carta',
-    gruppo: 'insieme',
+    gruppo: 'telefoni',
   },
   {
     slug: 'onda',
@@ -132,6 +133,15 @@ export const giochi: Gioco[] = [
     colore: '#6fd6a2',
     giocatori: '2+ giocatori',
     gruppo: 'insieme',
+  },
+  {
+    slug: 'completa-la-frase',
+    nome: 'Completa la frase',
+    descrizione: 'Ognuno ha la sua mano di carte sul telefono: riempi il buco nella frase con la risposta più assurda e fai ridere il giudice.',
+    icona: 'ventaglio',
+    colore: '#f3eee6',
+    giocatori: '3-12 giocatori, un telefono a testa',
+    gruppo: 'telefoni',
   },
 ];
 

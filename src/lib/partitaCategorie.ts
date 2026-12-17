@@ -22,7 +22,7 @@ const ALFABETO = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // 32 simboli, niente I/O/0
 
 export type Impostazioni = { seme: string; categorie: number[]; durata: number; difficili: boolean; aMano: boolean };
 
-function rng(seme: string) {
+export function rng(seme: string) {
   let h = 1779033703;
   for (const c of seme) h = Math.imul(h ^ c.charCodeAt(0), 3432918353), (h = (h << 13) | (h >>> 19));
   return () => {
@@ -33,7 +33,7 @@ function rng(seme: string) {
   };
 }
 
-function mescolaConSeme<T>(arr: T[], seme: string): T[] {
+export function mescolaConSeme<T>(arr: T[], seme: string): T[] {
   const r = rng(seme);
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
