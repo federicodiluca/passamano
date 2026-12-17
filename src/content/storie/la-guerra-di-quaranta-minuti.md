@@ -1,11 +1,9 @@
 ---
 titolo: "La guerra di quaranta minuti"
-difficolta: 2
+difficolta: 3
 tema: storia
 enigma: |-
-  Una guerra comincia alle nove del mattino. Alle nove e quaranta è già finita.
-
-  E il paese che ha perso, oltre al palazzo distrutto, riceve anche il conto delle munizioni usate per bombardarlo.
+  Un paese perde tutto in meno di un'ora. Poi, come se non bastasse, riceve il conto di quello che l'ha distrutto.
 soluzione: |-
   È la guerra anglo-zanzibarina del 27 agosto 1896, considerata la più breve della storia. Alla morte del sultano di Zanzibar, il nuovo sultano non era gradito alla Gran Bretagna. Le navi inglesi aprirono il fuoco sul palazzo alle nove e in circa quaranta minuti fu tutto finito.
 

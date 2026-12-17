@@ -394,3 +394,6 @@ ol.definizioni.svelate li.vera { background: color-mix(in srgb, var(--ok) 20%, v
 ol.definizioni .firma { display: block; font: 400 .82rem var(--font-body); color: var(--muted); margin-top: 3px; }
 .chip.numero.piccolo { min-width: 42px; min-height: 42px; font-size: 1rem; }
 .chip:disabled { opacity: .3; }
+
+.badge.vera { color: #e0b354; border-color: color-mix(in srgb, #e0b354 45%, transparent); }
+.badge.vera.piccolo { padding: 0 6px; font-size: .7rem; }

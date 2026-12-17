@@ -87,6 +87,11 @@ export default function StorieNere({ storie }: { storie: Storia[] }) {
           <span class="badge" style={`color:${t.colore}`}>
             <Icon nome={t.icona} size={14} /> {t.nome}
           </span>
+          {aperta.nota && (
+            <span class="badge vera">
+              <Icon nome="clessidra" size={14} /> Storia vera
+            </span>
+          )}
         </div>
         <h1>{aperta.titolo}</h1>
 
@@ -238,6 +243,11 @@ export default function StorieNere({ storie }: { storie: Storia[] }) {
                 <strong style={g ? 'opacity:.55' : ''}>{s.titolo}</strong>
                 <span class="muted small" style="display:flex;gap:8px;align-items:center">
                   <Pallini livello={s.difficolta} size={7} /> {LIVELLI[s.difficolta].nome} · {tema(s.tema).nome}
+                  {s.nota && (
+                    <span class="badge vera piccolo">
+                      <Icon nome="clessidra" size={11} /> vera
+                    </span>
+                  )}
                 </span>
               </button>
               <button

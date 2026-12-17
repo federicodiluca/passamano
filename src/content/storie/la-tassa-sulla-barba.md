@@ -1,9 +1,9 @@
 ---
 titolo: "La tassa sulla barba"
-difficolta: 2
+difficolta: 3
 tema: storia
 enigma: |-
-  In un grande paese, a fine Seicento, gli uomini che vogliono tenersi la barba devono pagare ogni anno e portare sempre in tasca una medaglietta. Chi non ce l'ha, rischia che gliela taglino per strada.
+  Un uomo esce di casa sempre con una piccola moneta speciale in tasca. Se la dimentica, rischia che uno sconosciuto gli tagli qualcosa in mezzo alla strada.
 soluzione: |-
   È la Russia di Pietro il Grande. Tornato da un lungo viaggio nell'Europa occidentale, nel 1698 lo zar volle modernizzare il paese anche nell'aspetto: impose di radersi la barba, simbolo della vecchia Russia. Chi voleva tenerla doveva pagare una tassa e mostrare il gettone che lo dimostrava.
 indizi:

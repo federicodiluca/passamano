@@ -3,7 +3,7 @@ titolo: "La sentinella del fiore"
 difficolta: 3
 tema: storia
 enigma: |-
-  Nel giardino di un palazzo imperiale, una sentinella fa la guardia giorno e notte a un punto del prato dove non c'è niente. Lo fanno per decenni, un soldato dopo l'altro. Nessuno sa più perché.
+  Per decenni, un soldato dopo l'altro monta la guardia in mezzo a un prato. Lì non c'è niente da proteggere, e nessuno ricorda più il perché.
 soluzione: |-
   Si racconta che un'imperatrice, passeggiando, avesse visto spuntare il primo bucaneve della primavera e avesse ordinato a un soldato di proteggerlo perché nessuno lo cogliesse. Il fiore appassì, ma nessuno annullò mai l'ordine: la guardia in quel punto rimase per decenni, finché qualcuno chiese il motivo.
 indizi:
