@@ -119,3 +119,26 @@ export function sbloccaAudio() {
     /* niente */
   }
 }
+
+/** Rumore di esplosione: rumore bianco filtrato che si spegne. */
+export function esplosione() {
+  try {
+    audio ??= new (window.AudioContext || (window as any).webkitAudioContext)();
+    const a = audio;
+    const durata = 1.2;
+    const buf = a.createBuffer(1, a.sampleRate * durata, a.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 2.5);
+    const src = a.createBufferSource();
+    src.buffer = buf;
+    const f = a.createBiquadFilter();
+    f.type = 'lowpass';
+    f.frequency.value = 900;
+    const g = a.createGain();
+    g.gain.value = 0.9;
+    src.connect(f).connect(g).connect(a.destination);
+    src.start();
+  } catch {
+    /* audio non disponibile */
+  }
+}

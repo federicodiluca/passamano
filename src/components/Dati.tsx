@@ -107,6 +107,22 @@ const GRUPPI: Gruppo[] = [
     chiavi: [],
     conta: () => conteggio('onda:usate', 'scala già uscita', 'scale già uscite'),
   },
+  {
+    id: 'bomba', nome: 'La bomba', icona: 'bomba', colore: '#ff8f5a', descrizione: 'Impostazioni.', chiavi: [], conta: () => 'impostazioni salvate',
+  },
+  {
+    id: 'spia', nome: 'La spia', icona: 'spia', colore: '#9fb4ff', descrizione: 'Luoghi già usciti e impostazioni.', chiavi: [],
+    conta: () => conteggio('spia:usati', 'luogo già uscito', 'luoghi già usciti'),
+  },
+  {
+    id: 'occhiolino', nome: 'Occhiolino assassino', icona: 'occhiolino', colore: '#ff6b8a', descrizione: 'Impostazioni.', chiavi: [], conta: () => 'impostazioni salvate',
+  },
+  {
+    id: 'probabile', nome: 'Chi è più probabile che', icona: 'indicare', colore: '#ffd166', descrizione: 'Impostazioni.', chiavi: [], conta: () => 'impostazioni salvate',
+  },
+  {
+    id: 'scarabocchio', nome: 'Scarabocchio', icona: 'pennello', colore: '#6fd6a2', descrizione: 'Mazzi scelti e tempo.', chiavi: [], conta: () => 'impostazioni salvate',
+  },
 ];
 
 function chiaviDi(g: Gruppo): string[] {
