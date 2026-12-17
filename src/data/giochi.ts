@@ -5,7 +5,7 @@ export type Gioco = {
   icona: string;
   colore: string;
   giocatori: string;
-  gruppo: 'segreti' | 'enigmi' | 'squadre' | 'insieme' | 'telefoni';
+  gruppo: 'segreti' | 'enigmi' | 'squadre' | 'insieme' | 'ridere' | 'telefoni';
 };
 
 export const GRUPPI = [
@@ -13,6 +13,7 @@ export const GRUPPI = [
   { id: 'enigmi', nome: 'Enigmi', nota: 'uno legge, gli altri indagano', icona: 'domanda' },
   { id: 'squadre', nome: 'A squadre', nota: 'a tempo, uno contro l\'altro', icona: 'squadre' },
   { id: 'insieme', nome: 'Tutti insieme', nota: 'si gioca in gruppo', icona: 'persone' },
+  { id: 'ridere', nome: 'Carte da ridere', nota: 'un giudice a turno, vince chi fa più ridere', icona: 'risata' },
   { id: 'telefoni', nome: 'Con più telefoni', nota: 'ognuno usa il suo, collegati da un codice', icona: 'collegamento' },
 ] as const;
 
@@ -150,9 +151,58 @@ export const giochi: Gioco[] = [
     icona: 'ventaglio',
     colore: '#f3eee6',
     giocatori: '3-12 giocatori, un telefono a testa',
-    gruppo: 'telefoni',
+    gruppo: 'ridere',
   },
 ];
+
+giochi.push({
+  slug: 'venditore',
+  nome: 'Il venditore',
+  descrizione: 'Un oggetto più una caratteristica fanno un prodotto assurdo: hai un minuto per venderlo a un cliente impossibile.',
+  icona: 'valigetta',
+  colore: '#ff9f6b',
+  giocatori: '3+ giocatori',
+  gruppo: 'ridere',
+});
+
+giochi.push(
+  {
+    slug: 'superpoteri',
+    nome: 'Superpoteri inutili',
+    descrizione: "Puoi volare, ma solo all'indietro: pesca un superpotere rovinato da una fregatura e salva la situazione meglio degli altri.",
+    icona: 'scintilla',
+    colore: '#9fb4ff',
+    giocatori: '3+ giocatori',
+    gruppo: 'ridere',
+  },
+  {
+    slug: 'scuse',
+    nome: 'Scuse pessime',
+    descrizione: 'Hai combinato un guaio e devi giustificarti, ma nella scusa devono esserci un piccione e tua nonna.',
+    icona: 'risata',
+    colore: '#ff6b8a',
+    giocatori: '3+ giocatori',
+    gruppo: 'ridere',
+  },
+  {
+    slug: 'titoli',
+    nome: 'Titoli di giornale',
+    descrizione: 'Ognuno compone di nascosto un titolo assurdo con le sue carte, il direttore legge la prima pagina e sceglie il migliore.',
+    icona: 'foglio',
+    colore: '#f3eee6',
+    giocatori: '3+ giocatori',
+    gruppo: 'ridere',
+  },
+  {
+    slug: 'parolone',
+    nome: 'Parolone',
+    descrizione: 'Una parola italiana rarissima, la sua definizione vera e tante inventate: convinci gli altri che la tua è quella giusta.',
+    icona: 'libro',
+    colore: '#b993ff',
+    giocatori: '3+ giocatori',
+    gruppo: 'ridere',
+  },
+);
 
 export const inArrivo = [
 ];

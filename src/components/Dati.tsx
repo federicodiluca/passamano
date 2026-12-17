@@ -148,6 +148,26 @@ const GRUPPI: Gruppo[] = [
     id: 'scarabocchio', nome: 'Scarabocchio', icona: 'pennello', colore: '#6fd6a2', descrizione: 'Mazzi scelti e tempo.', chiavi: [], conta: () => 'impostazioni salvate',
   },
   {
+    id: 'venditore', nome: 'Il venditore', icona: 'valigetta', colore: '#ff9f6b', descrizione: 'Partita in corso, punti e impostazioni.', chiavi: [],
+    conta: () => (leggi('venditore:partita', null) ? 'una partita in corso' : 'impostazioni salvate'),
+  },
+  {
+    id: 'superpoteri', nome: 'Superpoteri inutili', icona: 'scintilla', colore: '#9fb4ff', descrizione: 'Partita in corso, punti e impostazioni.', chiavi: [],
+    conta: () => (leggi('superpoteri:partita', null) ? 'una partita in corso' : 'impostazioni salvate'),
+  },
+  {
+    id: 'scuse', nome: 'Scuse pessime', icona: 'risata', colore: '#ff6b8a', descrizione: 'Partita in corso, punti e impostazioni.', chiavi: [],
+    conta: () => (leggi('scuse:partita', null) ? 'una partita in corso' : 'impostazioni salvate'),
+  },
+  {
+    id: 'titoli', nome: 'Titoli di giornale', icona: 'foglio', colore: '#f3eee6', descrizione: 'Partita in corso, punti e impostazioni.', chiavi: [],
+    conta: () => (leggi('titoli:partita', null) ? 'una partita in corso' : 'impostazioni salvate'),
+  },
+  {
+    id: 'parolone', nome: 'Parolone', icona: 'libro', colore: '#b993ff', descrizione: 'Partita in corso, punti e impostazioni.', chiavi: [],
+    conta: () => (leggi('parolone:partita', null) ? 'una partita in corso' : 'impostazioni salvate'),
+  },
+  {
     id: 'carte', nome: 'Completa la frase', icona: 'ventaglio', colore: '#f3eee6', descrizione: 'La partita in corso (mano e punti) e le impostazioni.', chiavi: [],
     conta: () => (leggi('carte:partita', null) ? 'una partita in corso' : 'impostazioni salvate'),
   },

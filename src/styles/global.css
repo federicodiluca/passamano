@@ -347,3 +347,50 @@ ul.diario { list-style: none; padding: 0 !important; margin: 0 0 12px; display: 
 .fine-congiura.cattivi > svg { color: var(--cattivi); }
 .pass.privato { align-content: center; }
 @keyframes riempi { from { transform: scale(.6); opacity: .3; } }
+
+/* Giochi di carte da ridere (Tavolo) */
+.classifica ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; counter-reset: pos; }
+.classifica li { display: flex; gap: 8px; align-items: center; padding: 6px 10px; border-radius: 10px; background: var(--bg); counter-increment: pos; }
+.classifica li::before { content: counter(pos); color: var(--muted); font-size: .8rem; min-width: 1.2em; }
+.classifica li.primo { background: color-mix(in srgb, var(--accent) 16%, var(--bg)); }
+.classifica li.primo strong { color: var(--accent); }
+.btn.scelta-nome { flex-direction: column; gap: 2px; min-height: 60px; text-align: center; }
+.btn.scelta-nome .small { color: var(--muted); font-weight: 400; }
+.clessidra { background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; overflow: hidden; position: relative; }
+.clessidra .barra { position: absolute; inset: 0 auto 0 0; width: var(--p); background: color-mix(in srgb, var(--accent) 14%, transparent); transition: width 1s linear; }
+.clessidra .row { position: relative; }
+.vittoria > svg { color: var(--accent); animation: rimbalza .9s ease-out both; }
+.avviso-tolta { text-align: center; margin: 8px 0 0; }
+.carte-scelta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.carta-scelta-wrap { position: relative; display: grid; }
+.carta-scelta { all: unset; box-sizing: border-box; cursor: pointer; background: #f3eee6; color: #15131c; border-radius: 14px; padding: 12px 10px 22px; min-height: 86px; font: 700 .92rem/1.25 var(--font-body); box-shadow: 0 4px 0 rgba(0,0,0,.25); transition: transform .12s ease, box-shadow .12s ease; animation: gira .38s cubic-bezier(.2,.8,.3,1.1) both; overflow-wrap: anywhere; }
+.carta-scelta.on { transform: translateY(-4px) rotate(-1.5deg); box-shadow: 0 0 0 3px var(--c, var(--accent)), 0 8px 0 rgba(0,0,0,.25); }
+.togli-mini { all: unset; cursor: pointer; position: absolute; right: 4px; bottom: 4px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 8px; color: #6b6478; }
+.togli-mini:active { background: rgba(0,0,0,.08); }
+.cartellone { background: #08070c; border: 2px solid #3a3448; border-radius: 22px; padding: 20px; text-align: center; animation: gira .38s cubic-bezier(.2,.8,.3,1.1) both; }
+.cartellone .etichetta { font: 700 .78rem var(--font-body); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin: 0 0 6px; }
+.cartellone .testo-grande { font: 800 clamp(1.6rem, 8vw, 2.3rem)/1.12 var(--font-display); margin: 0; color: var(--c, var(--accent)); }
+.cartellone .testo-medio { font: 700 1.25rem/1.35 var(--font-display); margin: 0; }
+.classifica li .grow { flex: 1; }
+
+/* Titoli di giornale */
+.carte-scelta.due { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.titolo-anteprima { background: #f3eee6; color: #15131c; border-radius: 14px; padding: 14px 16px; font: 800 1.15rem/1.2 var(--font-display); text-transform: uppercase; letter-spacing: -.01em; min-height: 64px; }
+.prima-pagina { background: #f3eee6; color: #1a1712; border-radius: 6px; padding: 16px 16px 8px; box-shadow: 0 10px 30px rgba(0,0,0,.4); animation: gira .4s cubic-bezier(.2,.8,.3,1.1) both; }
+.prima-pagina .testata { font: 800 clamp(1.5rem, 7vw, 2rem)/1 var(--font-display); text-align: center; letter-spacing: -.02em; padding-bottom: 8px; border-bottom: 3px double #1a1712; }
+.prima-pagina .sotto-testata { display: flex; justify-content: space-between; font: 700 .72rem var(--font-body); text-transform: uppercase; letter-spacing: .08em; padding: 5px 0; border-bottom: 1px solid #1a1712; margin-bottom: 8px; }
+.titolo-giornale { all: unset; box-sizing: border-box; display: block; width: 100%; cursor: pointer; padding: 10px 2px; border-bottom: 1px solid #c9c1b2; font: 800 1.02rem/1.2 var(--font-display); text-transform: uppercase; }
+.titolo-giornale.apertura { font-size: 1.35rem; }
+.titolo-giornale:last-child { border-bottom: 0; }
+.titolo-giornale:disabled { cursor: default; }
+.titolo-giornale.vinto { background: #f2b544; border-radius: 6px; padding: 10px 8px; }
+.titolo-giornale .firma { display: block; text-transform: none; font: 400 .82rem var(--font-body); color: #5a5246; margin-top: 3px; }
+
+/* Parolone */
+ol.definizioni { margin: 0 0 12px; padding-left: 1.6em; display: grid; gap: 10px; font: 600 1.05rem/1.4 var(--font-body); }
+ol.definizioni li::marker { font: 800 1.1rem var(--font-display); color: var(--accent); }
+ol.definizioni.svelate li { padding: 8px 10px; border-radius: 12px; background: var(--bg-2); }
+ol.definizioni.svelate li.vera { background: color-mix(in srgb, var(--ok) 20%, var(--bg-2)); outline: 2px solid var(--ok); }
+ol.definizioni .firma { display: block; font: 400 .82rem var(--font-body); color: var(--muted); margin-top: 3px; }
+.chip.numero.piccolo { min-width: 42px; min-height: 42px; font-size: 1rem; }
+.chip:disabled { opacity: .3; }
