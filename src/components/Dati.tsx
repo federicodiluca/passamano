@@ -75,6 +75,15 @@ const GRUPPI: Gruppo[] = [
     conta: () => (leggi('lupi:partita', null) ? 'una partita salvata' : 'nessuna partita salvata'),
   },
   {
+    id: 'congiura',
+    nome: 'La congiura',
+    icona: 'pugnale',
+    colore: '#e0b354',
+    descrizione: 'La partita in corso, ambientazione e varianti.',
+    chiavi: [],
+    conta: () => (leggi('congiura:partita', null) ? 'una partita salvata' : 'impostazioni salvate'),
+  },
+  {
     id: 'chisono',
     nome: 'Chi sono?',
     icona: 'fronte',

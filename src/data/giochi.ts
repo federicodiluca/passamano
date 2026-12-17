@@ -45,6 +45,15 @@ export const giochi: Gioco[] = [
     gruppo: 'segreti',
   },
   {
+    slug: 'congiura',
+    nome: 'La congiura',
+    descrizione: 'Leali contro traditori, con un capo nascosto. Si propongono governi, si vota e si approvano leggi in segreto: chi mente meglio vince.',
+    icona: 'pugnale',
+    colore: '#e0b354',
+    giocatori: '5-10 giocatori',
+    gruppo: 'segreti',
+  },
+  {
     slug: 'chi-sono',
     nome: 'Chi sono?',
     descrizione: 'Un amico scrive di nascosto chi sei, tu tieni il telefono in fronte e indovini con domande sì o no.',
