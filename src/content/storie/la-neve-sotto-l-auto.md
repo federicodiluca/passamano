@@ -3,12 +3,13 @@ titolo: "La neve sotto l'auto"
 difficolta: 3
 tema: gialli
 enigma: |-
-  Notte di neve, una rapina a mezzanotte. Il sospettato giura di non aver toccato la macchina, e infatti è bianca come tutte le altre della via. Un agente si china e lo arresta.
+  Un uomo giura alla moglie di non essere uscito di casa per tutta la notte. La mattina dopo lei esce in giardino e chiede il divorzio.
 soluzione: |-
-  Sotto l'auto c'era neve. Se l'auto fosse rimasta parcheggiata lì dal pomeriggio, prima della nevicata, il terreno sotto sarebbe stato asciutto. Invece l'auto era stata spostata e riparcheggiata durante la notte, quando la neve era già caduta: poi la nevicata aveva ricoperto anche il tetto.
+  Quella notte aveva nevicato dalle dieci di sera fino all'alba. La mattina la loro macchina, parcheggiata in giardino, era bianca di neve come tutto il resto: a prima vista nulla smentiva il marito.
+
+  Ma sotto un'auto ferma da prima della nevicata, il terreno resta asciutto. Sotto la loro invece c'era neve: la macchina era stata spostata a nevicata già iniziata e riparcheggiata più tardi, e poi la neve aveva ricoperto anche il tetto. Il marito era uscito di notte e le aveva mentito.
 indizi:
-  - "L'auto è coperta di neve, ma non è questo il punto."
-  - "Pensate a cosa dovrebbe esserci sotto un'auto ferma da prima che nevicasse."
-  - "La neve cade solo dove non c'è niente sopra."
-nascosta: true
+  - "Quella notte era cambiato il tempo."
+  - "In giardino la moglie ha guardato la macchina."
+  - "Conta cosa c'è sotto l'auto, non sopra."
 ---
