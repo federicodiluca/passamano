@@ -19,7 +19,7 @@ import Installa from '../components/Installa';
 
   {GRUPPI.map((gr) => (
     <section>
-      <p class="sezione-titolo">{gr.nome} <span class="nota-gruppo">· {gr.nota}</span></p>
+      <p class="sezione-titolo titolo-gruppo"><Icon nome={gr.icona} size={16} /> {gr.nome} <span class="nota-gruppo">· {gr.nota}</span></p>
       <ul class="giochi">
         {giochi.filter((g) => g.gruppo === gr.id).map((g) => (
           <li>
@@ -68,6 +68,14 @@ import Installa from '../components/Installa';
     border-left: 5px solid var(--c);
   }
   .gioco:active { transform: scale(.99); }
+  .giochi li { animation: entra .4s cubic-bezier(.2,.8,.3,1) both; }
+  .giochi li:nth-child(2) { animation-delay: .05s; }
+  .giochi li:nth-child(3) { animation-delay: .1s; }
+  .gioco .ico svg { transition: transform .25s cubic-bezier(.3,1.6,.5,1); }
+  .gioco:hover .ico svg, .gioco:active .ico svg { transform: rotate(-8deg) scale(1.1); }
+  .titolo-gruppo { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+  .titolo-gruppo .nota-gruppo { flex-basis: auto; }
+  .logo { animation: dondola 5s ease-in-out infinite; }
   .ico {
     flex: none; width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center;
     background: color-mix(in srgb, var(--c) 18%, transparent); color: var(--c);

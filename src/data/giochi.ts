@@ -9,10 +9,10 @@ export type Gioco = {
 };
 
 export const GRUPPI = [
-  { id: 'segreti', nome: 'Ruoli e parole segrete', nota: 'il telefono passa di mano' },
-  { id: 'enigmi', nome: 'Enigmi', nota: 'uno legge, gli altri indagano' },
-  { id: 'squadre', nome: 'A squadre', nota: 'a tempo, uno contro l\'altro' },
-  { id: 'insieme', nome: 'Tutti insieme', nota: 'si gioca in gruppo' },
+  { id: 'segreti', nome: 'Ruoli e parole segrete', nota: 'il telefono passa di mano', icona: 'occhioChiuso' },
+  { id: 'enigmi', nome: 'Enigmi', nota: 'uno legge, gli altri indagano', icona: 'domanda' },
+  { id: 'squadre', nome: 'A squadre', nota: 'a tempo, uno contro l\'altro', icona: 'squadre' },
+  { id: 'insieme', nome: 'Tutti insieme', nota: 'si gioca in gruppo', icona: 'persone' },
 ] as const;
 
 export const giochi: Gioco[] = [

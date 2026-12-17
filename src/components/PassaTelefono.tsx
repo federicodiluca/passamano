@@ -19,6 +19,7 @@ type Props = {
 export default function PassaTelefono({ giocatori, contenuto, onFine, testoFine = 'Tutti hanno visto la carta' }: Props) {
   const [indice, setIndice] = useState(0);
   const [visibile, setVisibile] = useState(false);
+  const [chiude, setChiude] = useState(false);
 
   if (indice >= giocatori.length) {
     return (
@@ -40,6 +41,9 @@ export default function PassaTelefono({ giocatori, contenuto, onFine, testoFine 
         <p class="muted" style="margin:0">
           Giocatore {indice + 1} di {giocatori.length}
         </p>
+        <div class="passa-ico" aria-hidden="true">
+          <Icon nome="logo" size={56} />
+        </div>
         <p style="margin:0">Passa il telefono a</p>
         <div class="nome">{nome}</div>
         <button
@@ -59,12 +63,17 @@ export default function PassaTelefono({ giocatori, contenuto, onFine, testoFine 
   return (
     <div class="pass">
       <p class="muted" style="margin:0">{nome}, questa è la tua carta</p>
-      <div class="reveal-card">{contenuto(indice)}</div>
+      <div class={`reveal-card ${chiude ? 'via' : ''}`}>{contenuto(indice)}</div>
       <button
         class="btn block"
         onClick={() => {
-          setVisibile(false);
-          setIndice(indice + 1);
+          if (chiude) return;
+          setChiude(true);
+          setTimeout(() => {
+            setChiude(false);
+            setVisibile(false);
+            setIndice(indice + 1);
+          }, 220);
         }}
       >
         <Icon nome="occhioChiuso" /> Ho visto, nascondi

@@ -41,7 +41,7 @@ function useTimer(durata: number) {
 
 function Lettera({ lettera, gira }: { lettera: string; gira: boolean }) {
   return (
-    <div class={`lettera ${gira ? 'gira' : ''}`} aria-live="polite">
+    <div key={gira ? 'gira' : lettera} class={`lettera ${gira ? 'gira' : 'atterra'}`} aria-live="polite">
       {lettera}
     </div>
   );

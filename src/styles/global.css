@@ -234,3 +234,34 @@ button.scelta:active { transform: scale(.99); }
 .lista-giocatori li { padding: 3px 3px 3px 12px; border-radius: 12px; }
 .lista-giocatori li .grow { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lista-giocatori .icon-btn { width: 34px; height: 34px; border-radius: 10px; }
+
+/* ---------- animazioni leggere ---------- */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vt-esce .18s ease-in both; }
+::view-transition-new(root) { animation: vt-entra .26s cubic-bezier(.2,.8,.3,1) both; }
+@keyframes vt-esce { to { opacity: 0; transform: translateY(-6px); } }
+@keyframes vt-entra { from { opacity: 0; transform: translateY(10px); } }
+
+@keyframes dondola { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(2deg) translateY(-2px); } }
+@keyframes galleggia { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-6px) rotate(4deg); } }
+@keyframes giraVia { to { transform: perspective(800px) rotateY(-80deg) scale(.96); opacity: 0; } }
+@keyframes atterra { 0% { transform: rotate(-4deg) scale(.7); } 60% { transform: rotate(-6deg) scale(1.08); } 100% { transform: rotate(-4deg) scale(1); } }
+@keyframes scende { from { opacity: 0; transform: translateY(-8px); max-height: 0; } to { opacity: 1; transform: none; max-height: 600px; } }
+@keyframes pulsa { 50% { transform: scale(1.08); } }
+@keyframes rimbalza { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-10px) rotate(-6deg); } 70% { transform: translateY(0) rotate(4deg); } }
+
+.passa-ico { display: grid; place-items: center; color: var(--accent); animation: galleggia 2.4s ease-in-out infinite; }
+.reveal-card.via { animation: giraVia .22s ease-in both; }
+.lettera.atterra { animation: atterra .45s cubic-bezier(.3,1.4,.5,1) both; }
+.soluzione, .indizio, .nota { animation: scende .35s ease-out both; overflow: hidden; }
+.reveal-card > svg:first-child { animation: rimbalza .9s .25s ease-out both; }
+.tempo-turno[style*='danger'], .fronte-tempo { will-change: transform; }
+.tempo-turno[style*='danger'] { animation: pulsa .5s ease-in-out infinite; }
+.quadrante g { animation: entra .35s ease-out both; }
+.card, details.regole { transition: border-color .2s ease; }
+details.regole[open] > :not(summary) { animation: scende .3s ease-out both; }
+.chip { transition: background-color .15s ease, color .15s ease, transform .08s ease; }
+.chip:active { transform: scale(.95); }
+.icon-btn { transition: transform .08s ease; }
+.icon-btn:active { transform: scale(.92); }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
