@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'preact/hooks';
 import Icon from './Icon';
+import qrcode from 'qrcode-generator';
 import { leggi } from '../lib/util';
+import { raccogli, codifica, decodifica, importa, type Pacchetto } from '../lib/trasferimento';
 
 const PREFISSO = 'passamano:';
 
@@ -118,6 +120,111 @@ function chiaviDi(g: Gruppo): string[] {
   return tutte.filter((k) => g.chiavi.includes(k) || k.startsWith(g.id + ':'));
 }
 
+function Trasferisci({ onImportato }: { onImportato: () => void }) {
+  const [cosa, setCosa] = useState({ giocatori: true, gruppi: true, storie: true });
+  const [link, setLink] = useState('');
+  const [arrivo, setArrivo] = useState<Pacchetto | null>(null);
+
+  useEffect(() => {
+    const t = new URLSearchParams(location.search).get('importa');
+    if (t) decodifica(t).then((p) => p && setArrivo(p));
+  }, []);
+
+  const prepara = async () => {
+    const codice = await codifica(raccogli(cosa));
+    setLink(`${location.origin}/dati?importa=${codice}`);
+  };
+
+  const qr = (() => {
+    if (!link || link.length > 1800) return '';
+    const q = qrcode(0, 'L');
+    q.addData(link);
+    q.make();
+    return q.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+  })();
+
+  if (arrivo) {
+    const parti = [
+      arrivo.g?.length ? `${arrivo.g.length} ${arrivo.g.length === 1 ? 'giocatore' : 'giocatori'}` : '',
+      arrivo.gr && Object.keys(arrivo.gr).length ? `${Object.keys(arrivo.gr).length} ${Object.keys(arrivo.gr).length === 1 ? 'gruppo' : 'gruppi'}` : '',
+      arrivo.s?.length ? `${arrivo.s.length} ${arrivo.s.length === 1 ? 'storia giocata' : 'storie giocate'}` : '',
+    ].filter(Boolean);
+    return (
+      <div class="card" style="border-color:var(--accent)">
+        <h3>
+          <Icon nome="collegamento" size={20} /> Dati da un altro telefono
+        </h3>
+        <p>Contiene: {parti.join(', ') || 'niente'}.</p>
+        <p class="muted small">I giocatori sostituiscono quelli di questo telefono; gruppi e storie giocate si aggiungono.</p>
+        <div class="row">
+          <button
+            class="btn primary grow"
+            onClick={() => {
+              importa(arrivo);
+              setArrivo(null);
+              history.replaceState(null, '', '/dati');
+              onImportato();
+            }}
+          >
+            Importa
+          </button>
+          <button class="btn" onClick={() => (setArrivo(null), history.replaceState(null, '', '/dati'))}>
+            No
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <details class="regole">
+      <summary>
+        <Icon nome="qr" /> Passa i dati a un altro telefono
+      </summary>
+      <div class="chips" style="margin-bottom:12px">
+        {(
+          [
+            ['giocatori', 'Giocatori'],
+            ['gruppi', 'Gruppi'],
+            ['storie', 'Storie giocate'],
+          ] as const
+        ).map(([k, nome]) => (
+          <button class="chip" aria-pressed={cosa[k]} onClick={() => (setCosa({ ...cosa, [k]: !cosa[k] }), setLink(''))}>
+            {nome}
+          </button>
+        ))}
+      </div>
+      {!link ? (
+        <button class="btn block" style="margin-bottom:12px" onClick={prepara}>
+          <Icon nome="qr" /> Crea il codice
+        </button>
+      ) : (
+        <div class="center" style="margin-bottom:12px">
+          {qr ? (
+            <>
+              <div class="qr" dangerouslySetInnerHTML={{ __html: qr }} />
+              <p class="muted small">Inquadralo con la fotocamera dell'altro telefono.</p>
+            </>
+          ) : (
+            <p class="muted small">Troppi dati per un QR: usa il link.</p>
+          )}
+          <button
+            class="chip"
+            onClick={async () => {
+              try {
+                if (navigator.share) await navigator.share({ title: 'Dati di Passamano', url: link });
+                else (await navigator.clipboard.writeText(link), alert('Link copiato'));
+              } catch {}
+            }}
+          >
+            <Icon nome="condividi" size={14} /> Condividi il link
+          </button>
+        </div>
+      )}
+    </details>
+  );
+}
+
 export default function Dati() {
   const [versione, setVersione] = useState(0);
   const [pronto, setPronto] = useState(false);
@@ -147,9 +254,10 @@ export default function Dati() {
   return (
     <div key={versione}>
       <p class="muted">
-        Passamano salva tutto solo su questo telefono, nel browser: niente account e niente server. Qui puoi cancellare
-        quello che vuoi.
+        Passamano salva tutto solo su questo telefono, nel browser: niente account e niente server. Qui puoi passarlo a un
+        altro telefono o cancellare quello che vuoi.
       </p>
+      <Trasferisci onImportato={() => (setMsg('Fatto, dati importati.'), setVersione(versione + 1))} />
       {msg && (
         <div class="card soft" role="status" style="border-color:var(--ok)">
           <Icon nome="ok" size={18} /> {msg}

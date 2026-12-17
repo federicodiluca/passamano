@@ -30,6 +30,8 @@ export default defineConfig({
       },
       workbox: {
         navigateFallback: '/',
+        // i link con ?p= (Categorie) e ?importa= (Dati) devono aprire la loro pagina anche offline
+        ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^p$/, /^importa$/],
         globPatterns: ['**/*.{html,js,css,svg,png,woff2}'],
       },
     }),
