@@ -1,11 +1,63 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useMemo, useState } from 'preact/hooks';
 import qrcode from 'qrcode-generator';
 import Icon from './Icon';
+import MioMazzo, { TogliCarta } from './MioMazzo';
 import {
-  BIANCA, cartaDi, codificaCarte, decodificaCarte, fraseDelGiro, giudiceDel, leggibileCarte, nuovoSeme,
-  type ImpCarte, type Mazzo,
+  BIANCA,
+  cartaDi,
+  carteDellaPartita,
+  codificaCarte,
+  decodificaCarte,
+  firmaDi,
+  fraseDelGiro,
+  giudiceDel,
+  leggibileCarte,
+  nuovoSeme,
+  persLocali,
+  pulisciCodice,
+  ID_FRASI,
+  ID_RISPOSTE,
+  ID_SCENE,
+  PERS_VUOTA,
+  type Mazzo,
+  type PersCarte,
 } from '../lib/partitaCarte';
+import { codificaJSON, decodificaJSON } from '../lib/trasferimento';
+import { frasi, risposte, frasiPiccanti, rispostePiccanti, scene, didascalie } from '../data/frasi';
 import { usePersistito, useSchermoAcceso, vibra, suona } from '../lib/util';
+
+/** Una frase scritta da voi deve avere il buco: se manca, lo mettiamo in fondo. */
+const conBuco = (t: string) => {
+  const x = t.trim().replace(/_{2,}|…|\.{3,}/g, '___');
+  return x.includes('___') ? x : x.replace(/[\s.:]*$/, '') + ': ___.';
+};
+
+const MAZZI_PERSONALI = [
+  {
+    id: ID_RISPOSTE,
+    nome: 'Risposte',
+    base: [...risposte, ...rispostePiccanti, ...didascalie],
+    esempio: 'il piccione cagone',
+    aiuto: 'Le carte bianche della mano: valgono in tutti i mazzi.',
+  },
+  {
+    id: ID_FRASI,
+    nome: 'Frasi',
+    base: [...frasi, ...frasiPiccanti],
+    esempio: 'Il vero motivo per cui il gruppo si è sciolto: ___.',
+    aiuto: 'Metti ___ dove va la risposta.',
+    pulisci: conBuco,
+    max: 140,
+  },
+  {
+    id: ID_SCENE,
+    nome: 'Scene',
+    base: scene,
+    esempio: 'Il gatto che guarda il frigo vuoto',
+    aiuto: 'Le scene da immaginare nella modalità Didascalie.',
+    max: 140,
+  },
+];
 
 const MANO = 7;
 type Stato = {
@@ -16,6 +68,8 @@ type Stato = {
   prossima: number; // prossimo j da pescare
   punti: number;
   giocata: { j: number; testo: string } | null;
+  pers?: PersCarte; // carte personalizzate fissate all'inizio
+  pm?: string; // le stesse, codificate per il link
 };
 type Vista = 'inizio' | 'crea' | 'unisciti' | 'scegli' | 'partita';
 
@@ -40,39 +94,89 @@ export default function CompletaFrase() {
   const [scelta, setScelta] = useState<number | null>(null);
   const [bianca, setBianca] = useState('');
   const [qr, setQr] = useState(false);
+  const [persIn, setPersIn] = useState<{ pers: PersCarte; pm: string } | null>(null);
   useSchermoAcceso(vista === 'partita');
 
   useEffect(() => {
-    const p = new URLSearchParams(location.search).get('p');
-    if (p && decodificaCarte(p)) {
-      setCodiceIn(p);
+    const qs = new URLSearchParams(location.search);
+    const p = qs.get('p');
+    const m = qs.get('m');
+    const i = p ? decodificaCarte(p) : null;
+    if (!p || !i) return;
+    history.replaceState(null, '', '/completa-la-frase');
+    setCodiceIn(p);
+    if (!i.firma) return setVista('scegli');
+    (async () => {
+      const arrivate = m ? await decodificaJSON<PersCarte>(m) : null;
+      if (arrivate && firmaDi(arrivate) === i.firma) setPersIn({ pers: arrivate, pm: m! });
+      else if (firmaDi(persLocali()) === i.firma) setPersIn({ pers: persLocali(), pm: await codificaJSON(persLocali()) });
+      else return (setErrore('Il link è incompleto: chiedi a chi ha creato la partita di farti inquadrare il QR.'), setVista('unisciti'));
       setVista('scegli');
-      history.replaceState(null, '', '/completa-la-frase');
-    }
+    })();
   }, []);
 
   const imp = stato ? decodificaCarte(stato.codice) : null;
+  const carte = useMemo(() => (imp ? carteDellaPartita(imp.mazzo, stato?.pers ?? PERS_VUOTA) : null), [stato?.codice, stato?.pers]);
 
   const entra = (codice: string, io: number) => {
-    const c = codice.toUpperCase().replace(/[^A-Z0-9]/g, '');
-    setStato({ codice: c, io, giro: 0, mano: [...Array(MANO).keys()], prossima: MANO, punti: 0, giocata: null });
+    const c = pulisciCodice(codice);
+    const pers = decodificaCarte(c)?.firma && persIn ? persIn : null;
+    setStato({
+      codice: c,
+      io,
+      giro: 0,
+      mano: [...Array(MANO).keys()],
+      prossima: MANO,
+      punti: 0,
+      giocata: null,
+      pers: pers?.pers,
+      pm: pers?.pm,
+    });
     setVista('partita');
   };
 
   // ---------- partita ----------
-  if (vista === 'partita' && stato && imp) {
-    const frase = fraseDelGiro(imp, stato.giro);
+  if (vista === 'partita' && stato && imp && carte) {
+    const frase = fraseDelGiro(imp, carte, stato.giro);
     const giudice = giudiceDel(imp, stato.giro);
     const sonoGiudice = giudice === stato.io;
-    const link = `${location.origin}/completa-la-frase?p=${stato.codice}`;
+    const link = `${location.origin}/completa-la-frase?p=${stato.codice}${stato.pm ? '&m=' + stato.pm : ''}`;
+    const qrSvg = (() => {
+      try {
+        const q = qrcode(0, link.length > 600 ? 'L' : 'M');
+        q.addData(link);
+        q.make();
+        return q.createSvgTag({ cellSize: 5, margin: 2, scalable: true });
+      } catch {
+        return '';
+      }
+    })();
+    const cambiaCarta = (j: number) => {
+      setStato({
+        ...stato,
+        mano: stato.mano.map((x) => (x === j ? stato.prossima : x)),
+        prossima: stato.prossima + 1,
+      });
+      setScelta(null);
+    };
     const avanti = (vinto: boolean) => {
       if (vinto) (vibra([60, 40, 120]), suona([784, 988, 1318], 0.12));
-      setStato({ ...stato, giro: stato.giro + 1, giocata: null, punti: stato.punti + (vinto ? 1 : 0) });
+      setStato({
+        ...stato,
+        giro: stato.giro + 1,
+        giocata: null,
+        punti: stato.punti + (vinto ? 1 : 0),
+      });
       setScelta(null);
       setBianca('');
     };
     const gioca = (j: number, testo: string) => {
-      setStato({ ...stato, mano: stato.mano.map((x) => (x === j ? stato.prossima : x)), prossima: stato.prossima + 1, giocata: { j, testo } });
+      setStato({
+        ...stato,
+        mano: stato.mano.map((x) => (x === j ? stato.prossima : x)),
+        prossima: stato.prossima + 1,
+        giocata: { j, testo },
+      });
       setScelta(null);
       setBianca('');
     };
@@ -93,27 +197,63 @@ export default function CompletaFrase() {
         </div>
         {qr && (
           <div class="card center">
-            <div class="qr" dangerouslySetInnerHTML={{ __html: (() => { const q = qrcode(0, 'M'); q.addData(link); q.make(); return q.createSvgTag({ cellSize: 5, margin: 2, scalable: true }); })() }} />
-            <p class="muted small" style="margin:6px 0 0">Per far entrare qualcuno: inquadra il QR, poi sceglie un numero libero.</p>
+            {qrSvg ? (
+              <div class="qr" dangerouslySetInnerHTML={{ __html: qrSvg }} />
+            ) : (
+              <p class="muted small">Troppe carte vostre per un QR: mandate il link.</p>
+            )}
+            <p class="muted small" style="margin:6px 0 8px">
+              Per far entrare qualcuno: inquadra il QR, poi sceglie un numero libero.
+            </p>
+            <button
+              class="chip"
+              onClick={async () => {
+                try {
+                  if (navigator.share)
+                    await navigator.share({
+                      title: 'Completa la frase',
+                      url: link,
+                    });
+                  else (await navigator.clipboard.writeText(link), alert('Link copiato'));
+                } catch {}
+              }}
+            >
+              <Icon nome="condividi" size={14} /> Manda il link
+            </button>
           </div>
         )}
 
-        <p class="sezione-titolo">Giro {stato.giro + 1} · giudice: giocatore {giudice + 1}</p>
+        <p class="sezione-titolo">
+          Giro {stato.giro + 1} · giudice: giocatore {giudice + 1}
+        </p>
         <div class="carta-nera" key={stato.giro}>
           {imp.mazzo === 'didascalie' ? (
             <>
               <p class="muted small" style="margin:0 0 8px">
                 Il giudice mostra una foto dal suo telefono. Se non ne ha una adatta, immaginate questa scena:
               </p>
-              <p class="frase-carta" style="margin-bottom:10px">{frase}</p>
+              <p class="frase-carta" style="margin-bottom:10px">
+                {frase}
+              </p>
               {(stato.giocata || scelta !== null) && (
                 <p class="frase-carta">
-                  <span class="buco">{stato.giocata ? stato.giocata.testo : cartaDi(imp, stato.io, scelta!) || bianca || '______'}</span>
+                  <span class="buco">
+                    {stato.giocata ? stato.giocata.testo : cartaDi(imp, carte, stato.io, scelta!) || bianca || '______'}
+                  </span>
                 </p>
               )}
             </>
           ) : (
-            <Frase testo={frase} carta={stato.giocata ? stato.giocata.testo : scelta !== null ? cartaDi(imp, stato.io, scelta) || bianca || undefined : undefined} />
+            <Frase
+              testo={frase}
+              carta={
+                stato.giocata
+                  ? stato.giocata.testo
+                  : scelta !== null
+                    ? cartaDi(imp, carte, stato.io, scelta) || bianca || undefined
+                    : undefined
+              }
+            />
           )}
         </div>
 
@@ -131,10 +271,21 @@ export default function CompletaFrase() {
             <button class="btn primary block" onClick={() => avanti(false)}>
               Giro successivo
             </button>
+            <TogliCarta
+              key={stato.giro}
+              id={imp.mazzo === 'didascalie' ? ID_SCENE : ID_FRASI}
+              testo={frase}
+              onTolta={() => {}}
+              etichetta={
+                imp.mazzo === 'didascalie' ? 'Scena brutta? Toglila dalle prossime partite' : 'Frase brutta? Toglila dalle prossime partite'
+              }
+            />
           </div>
         ) : stato.giocata ? (
           <div class="card center" style="margin-top:14px">
-            <p class="muted" style="margin-top:0">Mostra il telefono al giudice. Hai vinto il giro?</p>
+            <p class="muted" style="margin-top:0">
+              Mostra il telefono al giudice. Hai vinto il giro?
+            </p>
             <div class="row">
               <button class="btn primary grow" onClick={() => avanti(true)}>
                 <Icon nome="trofeo" /> Sì, +1
@@ -149,9 +300,12 @@ export default function CompletaFrase() {
             <p class="sezione-titolo">La tua mano · scegli una carta</p>
             <div class="mano">
               {stato.mano.map((j) => {
-                const testo = cartaDi(imp, stato.io, j);
+                const testo = cartaDi(imp, carte, stato.io, j);
                 return (
-                  <button class={`carta-bianca ${scelta === j ? 'selezionata' : ''} ${testo === BIANCA ? 'vuota' : ''}`} onClick={() => setScelta(j)}>
+                  <button
+                    class={`carta-bianca ${scelta === j ? 'selezionata' : ''} ${testo === BIANCA ? 'vuota' : ''}`}
+                    onClick={() => setScelta(j)}
+                  >
                     {testo === BIANCA ? (
                       <>
                         <Icon nome="matita" size={18} /> Carta bianca: scrivi tu
@@ -163,20 +317,37 @@ export default function CompletaFrase() {
                 );
               })}
             </div>
-            {scelta !== null && cartaDi(imp, stato.io, scelta) === BIANCA && (
-              <input type="text" maxLength={60} placeholder="Scrivi la tua risposta" value={bianca} style="margin-top:10px" onInput={(e) => setBianca((e.target as HTMLInputElement).value)} />
+            {scelta !== null && cartaDi(imp, carte, stato.io, scelta) === BIANCA && (
+              <input
+                type="text"
+                maxLength={60}
+                placeholder="Scrivi la tua risposta"
+                value={bianca}
+                style="margin-top:10px"
+                onInput={(e) => setBianca((e.target as HTMLInputElement).value)}
+              />
             )}
             <button
               class="btn primary block"
               style="margin-top:12px"
-              disabled={scelta === null || (cartaDi(imp, stato.io, scelta) === BIANCA && !bianca.trim())}
-              onClick={() => scelta !== null && gioca(scelta, cartaDi(imp, stato.io, scelta) || bianca.trim())}
+              disabled={scelta === null || (cartaDi(imp, carte, stato.io, scelta) === BIANCA && !bianca.trim())}
+              onClick={() => scelta !== null && gioca(scelta, cartaDi(imp, carte, stato.io, scelta) || bianca.trim())}
             >
               <Icon nome="play" /> Gioca questa carta
             </button>
+            <TogliCarta
+              id={ID_RISPOSTE}
+              testo={scelta !== null ? cartaDi(imp, carte, stato.io, scelta) : ''}
+              onTolta={() => scelta !== null && cambiaCarta(scelta)}
+              etichetta="Non fa ridere? Toglila e pesca un'altra"
+            />
           </>
         )}
-        <button class="btn ghost block" style="margin-top:10px" onClick={() => confirm('Uscire dalla partita? Perderai la tua mano e i punti.') && (setStato(null), setVista('inizio'))}>
+        <button
+          class="btn ghost block"
+          style="margin-top:10px"
+          onClick={() => confirm('Uscire dalla partita? Perderai la tua mano e i punti.') && (setStato(null), setVista('inizio'))}
+        >
           Esci dalla partita
         </button>
       </div>
@@ -190,10 +361,13 @@ export default function CompletaFrase() {
     return (
       <div>
         <div class="card center">
-          <p class="muted" style="margin:0">Codice partita</p>
-          <strong class="codice">{leggibileCarte(codiceIn.toUpperCase().replace(/[^A-Z0-9]/g, ''))}</strong>
+          <p class="muted" style="margin:0">
+            Codice partita
+          </p>
+          <strong class="codice">{leggibileCarte(pulisciCodice(codiceIn))}</strong>
           <p class="small muted">
             {i.giocatori} giocatori · mazzo {i.mazzo}
+            {i.firma && persIn ? ` · ${persIn.pers.f.length + persIn.pers.r.length + persIn.pers.s.length} carte vostre` : ''}
           </p>
         </div>
         <div class="card">
@@ -212,8 +386,16 @@ export default function CompletaFrase() {
   }
 
   if (vista === 'crea') {
-    const crea = () => {
-      const codice = codificaCarte({ seme: nuovoSeme(), giocatori: numGiocatori, mazzo });
+    const crea = async () => {
+      const pers = persLocali();
+      const firma = firmaDi(pers);
+      const codice = codificaCarte({
+        seme: nuovoSeme(),
+        giocatori: numGiocatori,
+        mazzo,
+        firma: firma || undefined,
+      });
+      setPersIn(firma ? { pers, pm: await codificaJSON(pers) } : null);
       setCodiceIn(codice);
       setVista('scegli');
     };
@@ -252,10 +434,22 @@ export default function CompletaFrase() {
                 </button>
               ))}
             </div>
-            {(mazzo === 'misto' || mazzo === 'piccante') && <p class="muted small" style="margin:8px 0 0">Volgare e irriverente: solo tra amici adulti.</p>}
-            {mazzo === 'didascalie' && <p class="muted small" style="margin:8px 0 0">A ogni giro il giudice mostra una foto dalla sua galleria e gli altri giocano la didascalia più azzeccata, come nei meme.</p>}
+            {(mazzo === 'misto' || mazzo === 'piccante') && (
+              <p class="muted small" style="margin:8px 0 0">
+                Volgare e irriverente: solo tra amici adulti.
+              </p>
+            )}
+            {mazzo === 'didascalie' && (
+              <p class="muted small" style="margin:8px 0 0">
+                A ogni giro il giudice mostra una foto dalla sua galleria e gli altri giocano la didascalia più azzeccata, come nei meme.
+              </p>
+            )}
           </div>
         </div>
+        <MioMazzo mazzi={MAZZI_PERSONALI} />
+        <p class="muted small" style="margin:-6px 0 14px">
+          Le carte vostre entrano nelle partite che create da questo telefono: chi entra con il QR o il link le riceve.
+        </p>
         <div class="stack">
           <button class="btn primary block" onClick={crea}>
             <Icon nome="play" /> Crea la partita
@@ -274,11 +468,39 @@ export default function CompletaFrase() {
         <div class="card">
           <h3>Codice della partita</h3>
           <p class="muted small">Lo trovi sul telefono di chi ha creato la partita (o inquadra il suo QR).</p>
-          <input type="text" class="codice" placeholder="ABC-DEF" autoCapitalize="characters" autoComplete="off" value={codiceIn} onInput={(e) => (setCodiceIn((e.target as HTMLInputElement).value), setErrore(''))} />
-          {errore && <p class="small" style="color:var(--danger);margin:8px 0 0">{errore}</p>}
+          <input
+            type="text"
+            class="codice"
+            placeholder="ABC-DEF"
+            autoCapitalize="characters"
+            autoComplete="off"
+            value={codiceIn}
+            onInput={(e) => (setCodiceIn((e.target as HTMLInputElement).value), setErrore(''))}
+          />
+          {errore && (
+            <p class="small" style="color:var(--danger);margin:8px 0 0">
+              {errore}
+            </p>
+          )}
         </div>
         <div class="stack">
-          <button class="btn primary block" disabled={!codiceIn.trim()} onClick={() => (decodificaCarte(codiceIn) ? setVista('scegli') : setErrore('Codice non valido: sono 6 caratteri.'))}>
+          <button
+            class="btn primary block"
+            disabled={!codiceIn.trim()}
+            onClick={async () => {
+              const i = decodificaCarte(codiceIn);
+              if (!i) return setErrore('Codice non valido: sono 6 caratteri (8 con le carte personalizzate).');
+              if (i.firma) {
+                const loc = persLocali();
+                if (firmaDi(loc) !== i.firma)
+                  return setErrore(
+                    "Questa partita usa carte personalizzate: entra inquadrando il QR o aprendo il link di chi l'ha creata.",
+                  );
+                setPersIn({ pers: loc, pm: await codificaJSON(loc) });
+              }
+              setVista('scegli');
+            }}
+          >
             Entra
           </button>
           <button class="btn ghost block" onClick={() => setVista('inizio')}>
@@ -316,7 +538,10 @@ export default function CompletaFrase() {
         </button>
       )}
       <button class="card scelta" onClick={() => setVista('crea')}>
-        <span class="tema-ico" style="background:color-mix(in srgb, var(--accent) 20%, transparent);color:var(--accent);width:52px;height:52px">
+        <span
+          class="tema-ico"
+          style="background:color-mix(in srgb, var(--accent) 20%, transparent);color:var(--accent);width:52px;height:52px"
+        >
           <Icon nome="ventaglio" size={26} />
         </span>
         <span>

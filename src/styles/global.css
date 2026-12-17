@@ -85,7 +85,7 @@ a { color: inherit; }
 }
 .chip[aria-pressed='true'] { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
 
-input[type='text'], input[type='number'] {
+input[type='text'], input[type='number'], input[type='search'], textarea {
   width: 100%; min-height: 48px; padding: 0 14px; border-radius: 14px; border: 1px solid var(--line);
   background: var(--bg-2); color: var(--text); font: 1rem var(--font-body);
 }
@@ -294,3 +294,16 @@ details.regole[open] > :not(summary) { animation: scende .3s ease-out both; }
 .carta-bianca.vuota { background: transparent; color: var(--text); border: 2px dashed var(--line); box-shadow: none; display: flex; gap: 6px; align-items: center; }
 .carta-bianca.selezionata { transform: translateY(-4px) rotate(-1.5deg); box-shadow: 0 0 0 3px var(--accent), 0 8px 0 rgba(0,0,0,.25); }
 .chip.numero { min-width: 52px; min-height: 52px; font-size: 1.2rem; justify-content: center; }
+
+/* Carte personalizzate */
+details.mio-mazzo summary { flex-wrap: wrap; }
+.lista-carte { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.lista-carte li { display: flex; align-items: center; gap: 8px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 4px 4px 4px 12px; font-size: .95rem; }
+.lista-carte .icon-btn { width: 36px; height: 36px; border-radius: 10px; flex: none; }
+.lista-carte.tolte li .grow { text-decoration: line-through; color: var(--muted); }
+.btn.piccolo { min-height: 36px; padding: 0 10px; font-size: .85rem; }
+button.link { all: unset; cursor: pointer; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; display: inline-flex; gap: 5px; align-items: center; }
+button.link.muted { color: var(--muted); }
+.togli-carta { margin-top: 10px; text-align: center; }
+details.regole ul.lista-carte { padding-left: 0; margin: 0; }
+textarea { padding: 12px 14px; min-height: 96px; resize: vertical; line-height: 1.4; }

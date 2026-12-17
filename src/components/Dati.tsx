@@ -3,6 +3,7 @@ import Icon from './Icon';
 import qrcode from 'qrcode-generator';
 import { leggi } from '../lib/util';
 import { raccogli, codifica, decodifica, importa, type Pacchetto } from '../lib/trasferimento';
+import { tuttiIMazzi } from '../lib/mazzoPersonale';
 
 const PREFISSO = 'passamano:';
 
@@ -31,6 +32,20 @@ const GRUPPI: Gruppo[] = [
     descrizione: 'I nomi inseriti e i gruppi salvati, condivisi da tutti i giochi.',
     chiavi: ['giocatori', 'gruppi'],
     conta: () => conteggio('giocatori', 'nome', 'nomi'),
+  },
+  {
+    id: 'mazzo',
+    nome: 'Carte personalizzate',
+    icona: 'matita',
+    colore: '#f3eee6',
+    descrizione: 'Le carte aggiunte da voi e quelle tolte, in tutti i giochi di carte.',
+    chiavi: [], // tutte le chiavi che iniziano con "mazzo:"
+    conta: () => {
+      const m = Object.values(tuttiIMazzi());
+      const a = m.reduce((t, p) => t + p.aggiunte.length, 0);
+      const t = m.reduce((t, p) => t + p.tolte.length, 0);
+      return `${a} ${a === 1 ? 'carta aggiunta' : 'carte aggiunte'}, ${t} ${t === 1 ? 'tolta' : 'tolte'}`;
+    },
   },
   {
     id: 'storie',
@@ -141,7 +156,7 @@ function chiaviDi(g: Gruppo): string[] {
 }
 
 function Trasferisci({ onImportato }: { onImportato: () => void }) {
-  const [cosa, setCosa] = useState({ giocatori: true, gruppi: true, storie: true });
+  const [cosa, setCosa] = useState({ giocatori: true, gruppi: true, storie: true, carte: true });
   const [link, setLink] = useState('');
   const [arrivo, setArrivo] = useState<Pacchetto | null>(null);
 
@@ -168,6 +183,7 @@ function Trasferisci({ onImportato }: { onImportato: () => void }) {
       arrivo.g?.length ? `${arrivo.g.length} ${arrivo.g.length === 1 ? 'giocatore' : 'giocatori'}` : '',
       arrivo.gr && Object.keys(arrivo.gr).length ? `${Object.keys(arrivo.gr).length} ${Object.keys(arrivo.gr).length === 1 ? 'gruppo' : 'gruppi'}` : '',
       arrivo.s?.length ? `${arrivo.s.length} ${arrivo.s.length === 1 ? 'storia giocata' : 'storie giocate'}` : '',
+      arrivo.m && Object.keys(arrivo.m).length ? 'carte personalizzate' : '',
     ].filter(Boolean);
     return (
       <div class="card" style="border-color:var(--accent)">
@@ -175,7 +191,7 @@ function Trasferisci({ onImportato }: { onImportato: () => void }) {
           <Icon nome="collegamento" size={20} /> Dati da un altro telefono
         </h3>
         <p>Contiene: {parti.join(', ') || 'niente'}.</p>
-        <p class="muted small">I giocatori sostituiscono quelli di questo telefono; gruppi e storie giocate si aggiungono.</p>
+        <p class="muted small">I giocatori sostituiscono quelli di questo telefono; gruppi, storie giocate e carte personalizzate si aggiungono.</p>
         <div class="row">
           <button
             class="btn primary grow"
@@ -207,6 +223,7 @@ function Trasferisci({ onImportato }: { onImportato: () => void }) {
             ['giocatori', 'Giocatori'],
             ['gruppi', 'Gruppi'],
             ['storie', 'Storie giocate'],
+            ['carte', 'Carte personalizzate'],
           ] as const
         ).map(([k, nome]) => (
           <button class="chip" aria-pressed={cosa[k]} onClick={() => (setCosa({ ...cosa, [k]: !cosa[k] }), setLink(''))}>
