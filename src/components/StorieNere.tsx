@@ -45,10 +45,13 @@ export default function StorieNere({ storie }: { storie: Storia[] }) {
   const [aperta, setAperta] = useState<Storia | null>(null);
   const [soluzione, setSoluzione] = useState(false);
   const [indiziVisti, setIndiziVisti] = useState(0);
+  const [cerca, setCerca] = useState('');
   useSchermoAcceso(aperta !== null);
 
+  const q = cerca.trim().toLowerCase();
   const filtrate = storie.filter(
     (s) =>
+      (!q || s.titolo.toLowerCase().includes(q) || s.enigma.toLowerCase().includes(q)) &&
       livelli.includes(s.difficolta) &&
       (temi.length === 0 || temi.includes(s.tema)) &&
       (!nascondiGiocate || !giocate.includes(s.id)),
@@ -223,6 +226,7 @@ export default function StorieNere({ storie }: { storie: Storia[] }) {
         <Icon nome="dado" /> Storia a caso
       </button>
 
+      <input type="search" placeholder="Cerca per titolo o parola" value={cerca} onInput={(e) => setCerca((e.target as HTMLInputElement).value)} style="margin-bottom:10px" />
       <div class="row" style="margin-bottom:8px">
         <p class="sezione-titolo grow" style="margin:0">
           {filtrate.length} storie · {quanteGiocate} giocate in tutto
