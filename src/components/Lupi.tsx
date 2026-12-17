@@ -4,7 +4,7 @@ import Icon from './Icon';
 import Giocatori from './Giocatori';
 import PassaTelefono from './PassaTelefono';
 import Timer from './Timer';
-import { ruoli, speciali, lupiConsigliati, type RuoloId } from '../data/ruoli';
+import { ruoli, speciali, lupiConsigliati, carteDi, type RuoloId } from '../data/ruoli';
 import { mescola, usePersistito, useSchermoAcceso } from '../lib/util';
 
 type FaseNarratore = 'notte' | 'alba' | 'cacciatore' | 'giorno' | 'fine';
@@ -27,13 +27,14 @@ type Partita = {
   primaNotteTranquilla?: boolean;
   rivelaRuolo?: boolean;
   annuncio?: string;
+  vinceMatto?: boolean;
 };
 
 const SCELTE_VUOTE: Scelte = { guardia: null, lupi: null, veggente: null, salva: false, veleno: null };
 
 function nuovaPartita(giocatori: string[], numLupi: number, attivi: RuoloId[], primaNotteTranquilla = false, rivelaRuolo = false): Partita {
   const n = giocatori.length;
-  const mazzo: RuoloId[] = [...Array(numLupi).fill('lupo'), ...attivi];
+  const mazzo: RuoloId[] = [...Array(numLupi).fill('lupo'), ...attivi.flatMap((r) => Array(carteDi(r)).fill(r))];
   while (mazzo.length < n) mazzo.push('popolano');
   return {
     giocatori,
@@ -57,7 +58,8 @@ function nuovaPartita(giocatori: string[], numLupi: number, attivi: RuoloId[], p
 
 const vivoConRuolo = (p: Partita, r: RuoloId) => p.ruoli.some((x, i) => x === r && p.vivi[i]);
 
-function vincitore(p: Partita): 'lupi' | 'villaggio' | null {
+function vincitore(p: Partita): 'lupi' | 'villaggio' | 'matto' | null {
+  if (p.vinceMatto) return 'matto';
   const lupi = p.ruoli.filter((r, i) => p.vivi[i] && r === 'lupo').length;
   const conLupi = p.ruoli.filter((r, i) => p.vivi[i] && r === 'indemoniato').length;
   const altri = p.vivi.filter(Boolean).length - lupi - conLupi;
@@ -160,7 +162,7 @@ export default function Lupi() {
 
   const n = giocatori.length;
   const lupi = numLupi ?? lupiConsigliati(n);
-  const popolani = n - lupi - attivi.length;
+  const popolani = n - lupi - attivi.reduce((t, r) => t + carteDi(r), 0);
   const valido = n >= 5 && lupi >= 1 && popolani >= 0 && lupi < n - lupi;
 
   const aggiorna = (f: (p: Partita) => Partita) => setPartita((p) => (p ? f(structuredClone(p)) : p));
@@ -180,7 +182,7 @@ export default function Lupi() {
           return (
             <>
               <Icon nome={r.icona} size={56} />
-              <div class="big" style={`color:${r.squadra === 'lupi' ? 'var(--danger)' : 'var(--accent)'}`}>{r.nome}</div>
+              <div class="big" style={`color:${r.squadra === 'lupi' ? 'var(--danger)' : r.squadra === 'solo' ? 'var(--storie)' : 'var(--accent)'}`}>{r.nome}</div>
               <p>{r.descrizione}</p>
               {r.id === 'lupo' && (
                 <p class="small" style="margin:0">
@@ -191,6 +193,12 @@ export default function Lupi() {
                   ) : (
                     'Sei l\'unico lupo.'
                   )}
+                </p>
+              )}
+              {r.id === 'gemello' && (
+                <p class="small" style="margin:0">
+                  L'altro gemello è{' '}
+                  <strong>{partita.giocatori[partita.ruoli.findIndex((x, j) => x === 'gemello' && j !== i)]}</strong>
                 </p>
               )}
             </>
@@ -266,8 +274,10 @@ export default function Lupi() {
       return (
         <div>
           <div class="reveal-card" style="margin-bottom:14px">
-            <Icon nome={v === 'lupi' ? 'zampa' : 'bandiera'} size={56} />
-            <div class="big">{v === 'lupi' ? 'Vincono i lupi' : v === 'villaggio' ? 'Vince il villaggio' : 'Partita chiusa'}</div>
+            <Icon nome={v === 'lupi' ? 'zampa' : v === 'matto' ? 'risata' : 'bandiera'} size={56} />
+            <div class="big">
+              {v === 'lupi' ? 'Vincono i lupi' : v === 'villaggio' ? 'Vince il villaggio' : v === 'matto' ? 'Vince il Matto!' : 'Partita chiusa'}
+            </div>
             <p class="muted" style="margin:0">Dopo {p.notte} {p.notte === 1 ? 'notte' : 'notti'}</p>
           </div>
           <div class="card">
@@ -378,6 +388,11 @@ export default function Lupi() {
           {header}
           <div class="card soft">
             <Leggi>Il villaggio discute: chi sono i lupi? Alla fine si vota chi eliminare.</Leggi>
+            {vivoConRuolo(p, 'sindaco') && (
+              <p class="muted small" style="margin:0">
+                Solo per te: {nome(p.ruoli.findIndex((r, i) => r === 'sindaco' && p.vivi[i]))} è il Sindaco. Se si rivela, il suo voto vale doppio.
+              </p>
+            )}
           </div>
           <Timer secondiIniziali={180} />
           <div class="card">
@@ -396,6 +411,11 @@ export default function Lupi() {
                     return dopoMorti(q, [], 'notte');
                   }
                   elimina(q, v, 'votato dal villaggio');
+                  if (q.ruoli[v] === 'matto') {
+                    q.vinceMatto = true;
+                    q.fase = 'fine';
+                    return q;
+                  }
                   return dopoMorti(q, [v], 'notte');
                 })
               }
@@ -648,7 +668,7 @@ export default function Lupi() {
               <li key={id} onClick={() => setAttivi(on ? attivi.filter((x) => x !== id) : [...attivi, id])} style="cursor:pointer">
                 <Icon nome={r.icona} size={22} />
                 <span class="grow">
-                  <strong>{r.nome}</strong>
+                  <strong>{id === 'gemello' ? 'Gemelli (due carte)' : r.nome}</strong>
                   <br />
                   <span class="muted small">{r.descrizione}</span>
                 </span>

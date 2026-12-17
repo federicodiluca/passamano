@@ -1,11 +1,13 @@
 // Ruoli di Lupi. Nomi generici del genere "lupi mannari", senza riferimenti a giochi commerciali.
 
-export type RuoloId = 'lupo' | 'popolano' | 'veggente' | 'guardia' | 'strega' | 'medium' | 'cacciatore' | 'indemoniato';
+export type RuoloId =
+  | 'lupo' | 'popolano' | 'veggente' | 'guardia' | 'strega' | 'medium' | 'cacciatore' | 'indemoniato'
+  | 'sindaco' | 'gemello' | 'matto';
 
 export type Ruolo = {
   id: RuoloId;
   nome: string;
-  squadra: 'villaggio' | 'lupi';
+  squadra: 'villaggio' | 'lupi' | 'solo';
   icona: string;
   descrizione: string;
 };
@@ -68,9 +70,33 @@ export const ruoli: Record<RuoloId, Ruolo> = {
     descrizione:
       'Tifi per i lupi, ma non sai chi sono e loro non sanno chi sei tu. Alla veggente risulti innocente. Vinci se vincono i lupi.',
   },
+  sindaco: {
+    id: 'sindaco',
+    nome: 'Sindaco',
+    squadra: 'villaggio',
+    icona: 'corona',
+    descrizione: 'Stai con il villaggio. Durante una votazione puoi rivelarti: da quel momento il tuo voto vale doppio.',
+  },
+  gemello: {
+    id: 'gemello',
+    nome: 'Gemello',
+    squadra: 'villaggio',
+    icona: 'persone',
+    descrizione: 'Siete in due e vi conoscete: di uno di voi il villaggio può fidarsi. Nessun potere, ma un alleato sicuro.',
+  },
+  matto: {
+    id: 'matto',
+    nome: 'Matto',
+    squadra: 'solo',
+    icona: 'risata',
+    descrizione: 'Giochi da solo: vinci tu, e la partita finisce, se il villaggio ti elimina con il voto. Fatti sospettare, ma senza esagerare.',
+  },
 };
 
-export const speciali: RuoloId[] = ['veggente', 'guardia', 'strega', 'medium', 'cacciatore', 'indemoniato'];
+/** Ruoli speciali selezionabili. "gemello" aggiunge due carte. */
+export const speciali: RuoloId[] = ['veggente', 'guardia', 'strega', 'medium', 'cacciatore', 'indemoniato', 'sindaco', 'gemello', 'matto'];
+
+export const carteDi = (r: RuoloId) => (r === 'gemello' ? 2 : 1);
 
 /** Numero di lupi consigliato per il numero di giocatori. */
 export function lupiConsigliati(n: number) {
