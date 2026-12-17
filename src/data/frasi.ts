@@ -311,3 +311,83 @@ Una notte in un motel a ore
 La crema per le emorroidi al posto del dentifricio
 Il catetere del nonno
 `);
+
+// Modalità Didascalie (stile meme): il giudice mostra una foto dal suo telefono, o descrive una scena,
+// e gli altri giocano la didascalia più adatta.
+export const scene = righe(`
+Un gatto che fissa il vuoto
+Un signore in giacca e cravatta su un monopattino
+Una nonna che fa la verticale
+Un cane con gli occhiali da sole
+Un bambino che piange davanti al gelato caduto
+Un piccione che ruba una patatina
+Un tizio addormentato in metropolitana
+Una mucca in spiaggia
+Una capra in piedi sul tetto di una macchina
+Un signore che balla da solo a un matrimonio
+Un pinguino che scivola sul ghiaccio
+Una torta di compleanno crollata
+Un gatto incastrato in una scatola troppo piccola
+Un uomo che rincorre l'autobus
+Una famiglia in posa davanti a un monumento sbagliato
+Un cane vestito da babbo Natale
+Un frigorifero completamente vuoto
+Una sposa che corre con i tacchi in mano
+Un'auto parcheggiata malissimo
+Un pesce rosso che guarda fuori dalla boccia
+`);
+
+export const didascalie = righe(`
+Quando ti accorgi che è solo martedì
+Io dopo il terzo piatto di lasagne
+Quando la mamma dice «dobbiamo parlare»
+La mia faccia quando hanno finito il caffè
+Io che fingo di capire il commercialista
+Quando il wifi torna dopo cinque minuti
+Il mio conto in banca a fine mese
+Io alle feste quando non conosco nessuno
+Quando il prof dice «prendete un foglio»
+Io che provo a fare yoga per la prima volta
+Quando ti chiamano con nome e cognome
+Io il primo giorno di dieta
+Io il secondo giorno di dieta
+Quando il piatto dell'altro sembra più buono
+La faccia di chi ha appena pestato un mattoncino
+Io quando la batteria è all'1%
+Quando qualcuno ti spoilera il finale
+Io che apro il frigo per la quinta volta
+Quando la nonna ti dice «sei sciupato»
+Io dopo aver detto «solo un episodio»
+Il gruppo della famiglia alle sei di mattina
+Quando apri la fotocamera frontale per sbaglio
+Io che provo a piegare il lenzuolo con gli angoli
+Quando arriva la bolletta della luce
+Io in riunione dopo pranzo
+Quando qualcuno dice «non mi offendo» e si offende
+Io che torno indietro a controllare il gas
+Quando ti chiedono «hai un minuto?»
+Io all'esame di guida
+Quando il pacco arriva e non eri a casa
+Io che faccio il pane in casa per la prima volta
+Quando il navigatore dice «ricalcolo»
+Io a mezzanotte di Capodanno, già stanco
+Il cane mentre mangi qualcosa
+Il gatto quando lo chiami
+Io quando passa il capo e fingo di lavorare
+Quando dici «ultimo giro» per la quinta volta
+Io quando sento la parola «pizza»
+Quando ti svegli convinto che sia lunedì ed è sabato
+Io che provo a sembrare sobrio
+Quando qualcuno usa il tuo spazzolino
+Il papà che dice «so io la strada»
+Io che leggo le istruzioni dopo aver montato il mobile
+Quando la zia chiede «e la fidanzata?»
+Io in spiaggia il primo giorno di sole
+Io sulla bilancia dopo le feste
+Quando in macchina la musica la sceglie papà
+Quando trovi dieci euro nei jeans
+Io che cerco le chiavi che ho in mano
+Quando il bancomat dice «saldo insufficiente»
+Io che entro in cucina e non ricordo perché
+Quando qualcuno parla durante il film
+`);

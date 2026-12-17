@@ -100,7 +100,21 @@ export default function CompletaFrase() {
 
         <p class="sezione-titolo">Giro {stato.giro + 1} · giudice: giocatore {giudice + 1}</p>
         <div class="carta-nera" key={stato.giro}>
-          <Frase testo={frase} carta={stato.giocata ? stato.giocata.testo : scelta !== null ? cartaDi(imp, stato.io, scelta) || bianca || undefined : undefined} />
+          {imp.mazzo === 'didascalie' ? (
+            <>
+              <p class="muted small" style="margin:0 0 8px">
+                Il giudice mostra una foto dal suo telefono. Se non ne ha una adatta, immaginate questa scena:
+              </p>
+              <p class="frase-carta" style="margin-bottom:10px">{frase}</p>
+              {(stato.giocata || scelta !== null) && (
+                <p class="frase-carta">
+                  <span class="buco">{stato.giocata ? stato.giocata.testo : cartaDi(imp, stato.io, scelta!) || bianca || '______'}</span>
+                </p>
+              )}
+            </>
+          ) : (
+            <Frase testo={frase} carta={stato.giocata ? stato.giocata.testo : scelta !== null ? cartaDi(imp, stato.io, scelta) || bianca || undefined : undefined} />
+          )}
         </div>
 
         {sonoGiudice ? (
@@ -109,8 +123,10 @@ export default function CompletaFrase() {
               <Icon nome="corona" size={20} /> Questo giro fai il giudice
             </h3>
             <p class="muted small">
-              Leggi la frase ad alta voce. Gli altri ti mostrano la carta che hanno scelto: leggile tutte con la frase e scegli la
-              più divertente. Chi vince si segna il punto sul suo telefono.
+              {imp.mazzo === 'didascalie'
+                ? 'Mostra a tutti una foto dalla tua galleria (o leggi la scena). Gli altri ti mostrano la didascalia che hanno scelto: scegli quella che fa più ridere.'
+                : 'Leggi la frase ad alta voce. Gli altri ti mostrano la carta che hanno scelto: leggile tutte con la frase e scegli la più divertente.'}{' '}
+              Chi vince si segna il punto sul suo telefono.
             </p>
             <button class="btn primary block" onClick={() => avanti(false)}>
               Giro successivo
@@ -228,6 +244,7 @@ export default function CompletaFrase() {
                   ['normale', 'Per tutti'],
                   ['misto', 'Misto'],
                   ['piccante', 'Piccante 18+'],
+                  ['didascalie', 'Didascalie (con le vostre foto)'],
                 ] as const
               ).map(([id, nome]) => (
                 <button class="chip" aria-pressed={mazzo === id} onClick={() => setMazzo(id)}>
@@ -235,7 +252,8 @@ export default function CompletaFrase() {
                 </button>
               ))}
             </div>
-            {mazzo !== 'normale' && <p class="muted small" style="margin:8px 0 0">Volgare e irriverente: solo tra amici adulti.</p>}
+            {(mazzo === 'misto' || mazzo === 'piccante') && <p class="muted small" style="margin:8px 0 0">Volgare e irriverente: solo tra amici adulti.</p>}
+            {mazzo === 'didascalie' && <p class="muted small" style="margin:8px 0 0">A ogni giro il giudice mostra una foto dalla sua galleria e gli altri giocano la didascalia più azzeccata, come nei meme.</p>}
           </div>
         </div>
         <div class="stack">

@@ -2,11 +2,11 @@
 // 4 caratteri di seme + 1 per il numero di giocatori + 1 per il mazzo. Ogni giocatore pesca da una
 // sequenza tutta sua (posizioni k, k+N, k+2N... del mazzo mescolato): le mani non si sovrappongono mai.
 import { mescolaConSeme, nuovoSeme } from './partitaCategorie';
-import { frasi, risposte, frasiPiccanti, rispostePiccanti } from '../data/frasi';
+import { frasi, risposte, frasiPiccanti, rispostePiccanti, scene, didascalie } from '../data/frasi';
 
 const ALFABETO = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-export type Mazzo = 'normale' | 'misto' | 'piccante';
-const MAZZI: Mazzo[] = ['normale', 'misto', 'piccante'];
+export type Mazzo = 'normale' | 'misto' | 'piccante' | 'didascalie';
+const MAZZI: Mazzo[] = ['normale', 'misto', 'piccante', 'didascalie'];
 export type ImpCarte = { seme: string; giocatori: number; mazzo: Mazzo };
 
 export const BIANCA = '';
@@ -30,6 +30,7 @@ export function decodificaCarte(testo: string): ImpCarte | null {
 function elenchi(m: Mazzo) {
   if (m === 'normale') return { f: frasi, r: risposte };
   if (m === 'piccante') return { f: frasiPiccanti, r: rispostePiccanti };
+  if (m === 'didascalie') return { f: scene, r: didascalie };
   return { f: [...frasi, ...frasiPiccanti], r: [...risposte, ...rispostePiccanti] };
 }
 
