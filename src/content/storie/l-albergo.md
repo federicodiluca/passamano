@@ -1,13 +1,13 @@
 ---
 titolo: "L'albergo"
-difficolta: 2
+difficolta: 1
 tema: classiche
 enigma: |-
-  Un uomo arriva con la sua automobile davanti a un albergo e capisce di aver perso tutto.
+  Un uomo arriva con la sua automobile davanti a un albergo e capisce di aver perso tutto. Sua moglie è contenta.
 soluzione: |-
-  Sta giocando a un gioco da tavolo in cui si comprano strade e case: la sua pedina è l'automobile ed è finita su una casella dove un altro giocatore ha costruito un albergo.
+  Stanno giocando a un gioco da tavolo in cui si comprano strade e si costruiscono case e alberghi. La pedina dell'uomo è l'automobile ed è appena finita sulla casella dove la moglie ha costruito un albergo. L'affitto da pagare è così alto che l'uomo va in bancarotta, e la partita la vince lei.
 indizi:
-  - "Non è un'automobile vera."
-  - "Si gioca seduti attorno a un tavolo."
-nascosta: true
+  - "Nessuno si è mosso dalla sedia."
+  - "L'automobile è piccola, molto piccola."
+  - "I soldi non sono veri."
 ---
