@@ -62,7 +62,7 @@ const GRUPPI: Gruppo[] = [
     icona: 'maschera',
     colore: '#ff7a6b',
     descrizione: 'Le parole già uscite (per non ripeterle) e le impostazioni.',
-    chiavi: ['impostore:usate', 'impostore:categorie', 'impostore:numero', 'impostore:undercover', 'impostore:indizio', 'impostore:nemiciIniziano'],
+    chiavi: ['impostore:usate', 'impostore:categorie', 'impostore:numero', 'impostore:undercover', 'impostore:indizio', 'impostore:nemiciIniziano', 'impostore:diciRuolo'],
     conta: () => conteggio('impostore:usate', 'parola già uscita', 'parole già uscite'),
   },
   {

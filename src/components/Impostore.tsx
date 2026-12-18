@@ -72,6 +72,8 @@ export default function Impostore() {
   const [numUndercover, setNumUndercover] = usePersistito('impostore:undercover', 0);
   const [indizio, setIndizio] = usePersistito('impostore:indizio', true);
   const [nemiciIniziano, setNemiciIniziano] = usePersistito('impostore:nemiciIniziano', true);
+  const [diciRuolo, setDiciRuolo] = usePersistito('impostore:diciRuolo', false);
+  const [votati, setVotati] = useState<number[]>([]);
   const [fonte, setFonte] = usePersistito<Fonte>('impostore:fonte', 'mazzo');
   const [fase, setFase] = useState<Fase>('setup');
   const [mano, setMano] = useState(0);
@@ -96,6 +98,7 @@ export default function Impostore() {
   };
 
   const avvia = () => {
+    setVotati([]);
     if (fonte === 'nostre') {
       setBozza({ parola: '', simile: '', indizio: '' });
       setFase('scrivi');
@@ -142,7 +145,9 @@ export default function Impostore() {
             disabled={!bozza.parola.trim() || !okUndercover}
             onClick={() => {
               setPartita(
-                conPrimo(partitaNostra(n, impostoriEff, undercoverEff, scrittore, bozza.parola.trim(), bozza.simile.trim(), bozza.indizio.trim())),
+                conPrimo(
+                  partitaNostra(n, impostoriEff, undercoverEff, scrittore, bozza.parola.trim(), bozza.simile.trim(), bozza.indizio.trim()),
+                ),
               );
               setMano(mano + 1);
               setFase('carte');
@@ -186,8 +191,19 @@ export default function Impostore() {
           }
           return (
             <>
+              {undercover && diciRuolo && (
+                <>
+                  <Icon nome="occhioChiuso" size={48} />
+                  <div class="big" style="color:var(--impostore)">
+                    Sei undercover
+                  </div>
+                  <p class="muted small" style="margin:0">
+                    La tua parola è simile a quella degli altri: confonditi.
+                  </p>
+                </>
+              )}
               <p class="muted" style="margin:0">
-                La parola segreta è
+                {undercover && diciRuolo ? 'La tua parola è' : 'La parola segreta è'}
               </p>
               <div class="big">{undercover ? partita.simile : partita.parola}</div>
               {partita.impostori.length > 0 && indizio && partita.categoria && <p class="muted small">Categoria: {partita.categoria}</p>}
@@ -220,8 +236,57 @@ export default function Impostore() {
             )}
           </ul>
         </div>
+        {(() => {
+          const und = partita.undercover ?? [];
+          const nemici = [...partita.impostori, ...und];
+          const trovati = votati.filter((i) => nemici.includes(i)).length;
+          const finiti = trovati === nemici.length;
+          const ruolo = (i: number) => (partita.impostori.includes(i) ? 'impostore' : und.includes(i) ? 'undercover' : 'innocente');
+          return (
+            <div class="card">
+              <h3 style="margin-top:0">Votazione</h3>
+              <p class="muted small" style="margin-top:0">
+                Votate a voce, poi toccate il nome di chi è stato scelto: si scopre solo il suo ruolo.
+              </p>
+              {votati.length > 0 && (
+                <ul class="lista-carte" style="margin-bottom:10px">
+                  {votati.map((i) => (
+                    <li>
+                      <span class="grow">{giocatori[i]}</span>
+                      <strong
+                        style={`color:var(${ruolo(i) === 'innocente' ? '--muted' : ruolo(i) === 'impostore' ? '--accent' : '--impostore'})`}
+                      >
+                        {ruolo(i) === 'innocente' ? 'innocente' : ruolo(i) === 'impostore' ? "era l'impostore" : 'era undercover'}
+                      </strong>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {!finiti ? (
+                <>
+                  <div class="chips">
+                    {giocatori.map((g, i) =>
+                      votati.includes(i) ? null : (
+                        <button class="chip" onClick={() => setVotati([...votati, i])}>
+                          {g}
+                        </button>
+                      ),
+                    )}
+                  </div>
+                  <p class="muted small" style="margin:10px 0 0">
+                    Ne restano da scoprire: {nemici.length - trovati}
+                  </p>
+                </>
+              ) : (
+                <p style="margin:0">
+                  <strong>Tutti scoperti!</strong> Gli innocenti hanno vinto.
+                </p>
+              )}
+            </div>
+          );
+        })()}
         <button class="btn primary block" onClick={() => setFase('fine')}>
-          <Icon nome="occhio" /> Rivela la soluzione
+          <Icon nome="occhio" /> Rivela tutta la soluzione
         </button>
       </div>
     );
@@ -353,7 +418,20 @@ export default function Impostore() {
           </label>
         )}
         <label class="row" style="cursor:pointer;margin-top:12px">
-          <input type="checkbox" checked={nemiciIniziano} onChange={() => setNemiciIniziano(!nemiciIniziano)} style="width:22px;height:22px" />
+          <input type="checkbox" checked={diciRuolo} onChange={() => setDiciRuolo(!diciRuolo)} style="width:22px;height:22px" />
+          <span class="grow">
+            Dire agli undercover che sono undercover
+            <br />
+            <span class="muted small">L'impostore lo sa sempre, perché non ha la parola.</span>
+          </span>
+        </label>
+        <label class="row" style="cursor:pointer;margin-top:12px">
+          <input
+            type="checkbox"
+            checked={nemiciIniziano}
+            onChange={() => setNemiciIniziano(!nemiciIniziano)}
+            style="width:22px;height:22px"
+          />
           <span class="grow">Anche impostori e undercover possono iniziare il giro</span>
         </label>
         {n >= 3 && (
