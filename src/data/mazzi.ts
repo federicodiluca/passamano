@@ -51,7 +51,8 @@ const azioni: Mazzo = {
 export const ICONE: Record<string, string> = {
   personaggi: 'corona', storici: 'clessidra', azioni: 'maschera2', cibo: 'forchetta', animali: 'zampa', luoghi: 'pin',
   casa: 'casa', mestieri: 'valigetta', sport: 'palla', trasporti: 'bus', natura: 'foglia', feste: 'regalo',
-  scuola: 'libro', musica: 'onda', vestiti: 'stella',
+  scuola: 'libro', musica: 'onda', vestiti: 'stella', film: 'occhio', dolci: 'scintilla', bevande: 'ampolla',
+  frutta: 'foglia', mare: 'nave', montagna: 'impronta', ufficio: 'valigetta', tecnologia: 'atomo', giochi: 'dado', marche: 'pin',
 };
 
 export const mazzi: Mazzo[] = [personaggi, storici, azioni, ...daImpostore];

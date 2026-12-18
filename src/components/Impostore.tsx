@@ -71,6 +71,7 @@ export default function Impostore() {
   const [numImpostori, setNumImpostori] = usePersistito('impostore:numero', 1);
   const [numUndercover, setNumUndercover] = usePersistito('impostore:undercover', 0);
   const [indizio, setIndizio] = usePersistito('impostore:indizio', true);
+  const [nemiciIniziano, setNemiciIniziano] = usePersistito('impostore:nemiciIniziano', true);
   const [fonte, setFonte] = usePersistito<Fonte>('impostore:fonte', 'mazzo');
   const [fase, setFase] = useState<Fase>('setup');
   const [mano, setMano] = useState(0);
@@ -86,13 +87,21 @@ export default function Impostore() {
   const puoIniziare = n >= 3 && (fonte === 'nostre' || catIds.length > 0);
   const scrittore = n ? mano % n : 0;
 
+  /** Se impostori e undercover non possono iniziare, il primo si sceglie tra gli altri. */
+  const conPrimo = (p: Partita): Partita => {
+    if (nemiciIniziano) return p;
+    const nemici = [...p.impostori, ...(p.undercover ?? [])];
+    const ok = [...Array(n).keys()].filter((i) => !nemici.includes(i));
+    return ok.length ? { ...p, primo: aCaso(ok) } : p;
+  };
+
   const avvia = () => {
     if (fonte === 'nostre') {
       setBozza({ parola: '', simile: '', indizio: '' });
       setFase('scrivi');
       return;
     }
-    setPartita(nuovaPartita(n, impostoriEff, undercoverEff, catIds));
+    setPartita(conPrimo(nuovaPartita(n, impostoriEff, undercoverEff, catIds)));
     setFase('carte');
   };
 
@@ -133,7 +142,7 @@ export default function Impostore() {
             disabled={!bozza.parola.trim() || !okUndercover}
             onClick={() => {
               setPartita(
-                partitaNostra(n, impostoriEff, undercoverEff, scrittore, bozza.parola.trim(), bozza.simile.trim(), bozza.indizio.trim()),
+                conPrimo(partitaNostra(n, impostoriEff, undercoverEff, scrittore, bozza.parola.trim(), bozza.simile.trim(), bozza.indizio.trim())),
               );
               setMano(mano + 1);
               setFase('carte');
@@ -343,6 +352,10 @@ export default function Impostore() {
             <span class="grow">Gli impostori vedono la categoria</span>
           </label>
         )}
+        <label class="row" style="cursor:pointer;margin-top:12px">
+          <input type="checkbox" checked={nemiciIniziano} onChange={() => setNemiciIniziano(!nemiciIniziano)} style="width:22px;height:22px" />
+          <span class="grow">Anche impostori e undercover possono iniziare il giro</span>
+        </label>
         {n >= 3 && (
           <p class="muted small" style="margin:10px 0 0">
             Con {n} giocatori, al massimo {maxNemici} in tutto.
